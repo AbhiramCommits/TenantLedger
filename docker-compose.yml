@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: tenantledger-postgres
+    environment:
+      POSTGRES_DB: tenantledger
+      POSTGRES_USER: tl
+      POSTGRES_PASSWORD: tl
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tl -d tenantledger"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    command:
+      - "postgres"
+      - "-c"
+      - "max_wal_size=4GB"
+      - "-c"
+      - "shared_buffers=512MB"
+
+volumes:
+  pgdata:
