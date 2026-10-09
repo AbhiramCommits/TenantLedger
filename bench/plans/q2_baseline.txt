@@ -1,0 +1,111 @@
+Finalize GroupAggregate  (cost=88874.96..89391.00 rows=1600 width=46) (actual time=81.590..84.094 rows=26 loops=1)
+  Group Key: (date_trunc('month'::text, ledger_entry.occurred_at)), ledger_entry.direction
+  Buffers: shared hit=41836 read=28983
+  ->  Gather Merge  (cost=88874.96..89335.00 rows=3200 width=46) (actual time=81.581..84.081 rows=26 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=41836 read=28983
+        ->  Partial GroupAggregate  (cost=87874.94..87965.62 rows=1600 width=46) (actual time=77.668..79.654 rows=9 loops=3)
+              Group Key: (date_trunc('month'::text, ledger_entry.occurred_at)), ledger_entry.direction
+              Buffers: shared hit=41836 read=28983
+              ->  Sort  (cost=87874.94..87891.61 rows=6668 width=22) (actual time=77.482..78.129 rows=26752 loops=3)
+                    Sort Key: (date_trunc('month'::text, ledger_entry.occurred_at)), ledger_entry.direction
+                    Sort Method: quicksort  Memory: 1988kB
+                    Buffers: shared hit=41836 read=28983
+                    Worker 0:  Sort Method: quicksort  Memory: 2047kB
+                    Worker 1:  Sort Method: quicksort  Memory: 2033kB
+                    ->  Parallel Append  (cost=0.01..87451.42 rows=6668 width=22) (actual time=4.485..74.885 rows=26752 loops=3)
+                          Buffers: shared hit=41746 read=28983
+                          ->  Result  (cost=0.01..7442.70 rows=554 width=22) (actual time=8.828..22.115 rows=6776 loops=1)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=3447 read=2575
+                                ->  Parallel Seq Scan on ledger_entry_2027_07 ledger_entry_10  (cost=0.01..7441.31 rows=554 width=22) (actual time=8.823..21.317 rows=6776 loops=1)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 163540
+                                      Buffers: shared hit=3447 read=2575
+                          ->  Result  (cost=0.01..7437.28 rows=559 width=22) (actual time=4.619..18.927 rows=6791 loops=1)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=4104 read=1914
+                                ->  Parallel Seq Scan on ledger_entry_2027_05 ledger_entry_8  (cost=0.01..7435.89 rows=559 width=22) (actual time=4.614..18.112 rows=6791 loops=1)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 163354
+                                      Buffers: shared hit=4104 read=1914
+                          ->  Result  (cost=0.01..7436.26 rows=564 width=22) (actual time=1.423..11.393 rows=6633 loops=1)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=6017
+                                ->  Parallel Seq Scan on ledger_entry_2026_10 ledger_entry_1  (cost=0.01..7434.85 rows=564 width=22) (actual time=1.418..10.612 rows=6633 loops=1)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 163508
+                                      Buffers: shared hit=6017
+                          ->  Result  (cost=0.01..7410.30 rows=549 width=22) (actual time=1.382..13.629 rows=6723 loops=1)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=5158 read=838
+                                ->  Parallel Seq Scan on ledger_entry_2027_01 ledger_entry_4  (cost=0.01..7408.93 rows=549 width=22) (actual time=1.377..12.842 rows=6723 loops=1)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 162827
+                                      Buffers: shared hit=5158 read=838
+                          ->  Result  (cost=0.01..7409.16 rows=592 width=22) (actual time=3.682..19.832 rows=7008 loops=1)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=3250 read=2745
+                                ->  Parallel Seq Scan on ledger_entry_2026_12 ledger_entry_3  (cost=0.01..7407.69 rows=592 width=22) (actual time=3.676..19.016 rows=7008 loops=1)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 162513
+                                      Buffers: shared hit=3250 read=2745
+                          ->  Result  (cost=0.01..7402.78 rows=558 width=22) (actual time=7.482..17.293 rows=6873 loops=1)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=4227 read=1763
+                                ->  Parallel Seq Scan on ledger_entry_2027_08 ledger_entry_11  (cost=0.01..7401.39 rows=558 width=22) (actual time=7.474..16.466 rows=6873 loops=1)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 162492
+                                      Buffers: shared hit=4227 read=1763
+                          ->  Result  (cost=0.01..7399.05 rows=526 width=22) (actual time=8.376..17.728 rows=6840 loops=1)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=4010 read=1977
+                                ->  Parallel Seq Scan on ledger_entry_2027_03 ledger_entry_6  (cost=0.01..7397.74 rows=526 width=22) (actual time=8.372..16.915 rows=6840 loops=1)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 162447
+                                      Buffers: shared hit=4010 read=1977
+                          ->  Result  (cost=0.01..7201.44 rows=562 width=22) (actual time=5.854..8.851 rows=2201 loops=3)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=581 read=5246
+                                ->  Parallel Seq Scan on ledger_entry_2027_06 ledger_entry_9  (cost=0.01..7200.03 rows=562 width=22) (actual time=5.850..8.590 rows=2201 loops=3)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 52720
+                                      Buffers: shared hit=581 read=5246
+                          ->  Result  (cost=0.01..7195.40 rows=572 width=22) (actual time=5.757..12.216 rows=3342 loops=2)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=585 read=5237
+                                ->  Parallel Seq Scan on ledger_entry_2026_11 ledger_entry_2  (cost=0.01..7193.97 rows=572 width=22) (actual time=5.753..11.815 rows=3342 loops=2)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 78976
+                                      Buffers: shared hit=585 read=5237
+                          ->  Result  (cost=0.01..7159.37 rows=542 width=22) (actual time=5.944..20.876 rows=6514 loops=1)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=1872 read=3921
+                                ->  Parallel Seq Scan on ledger_entry_2027_04 ledger_entry_7  (cost=0.01..7158.02 rows=542 width=22) (actual time=5.940..20.119 rows=6514 loops=1)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 157287
+                                      Buffers: shared hit=1872 read=3921
+                          ->  Result  (cost=0.01..7129.71 rows=556 width=22) (actual time=1.266..9.793 rows=6416 loops=1)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=5769
+                                ->  Parallel Seq Scan on ledger_entry_2027_09 ledger_entry_12  (cost=0.01..7128.32 rows=556 width=22) (actual time=1.258..9.045 rows=6416 loops=1)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 156701
+                                      Buffers: shared hit=5769
+                          ->  Result  (cost=0.01..6718.43 rows=528 width=22) (actual time=6.485..18.781 rows=6329 loops=1)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=2669 read=2767
+                                ->  Parallel Seq Scan on ledger_entry_2027_02 ledger_entry_5  (cost=0.01..6717.11 rows=528 width=22) (actual time=6.481..18.026 rows=6329 loops=1)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 147403
+                                      Buffers: shared hit=2669 read=2767
+                          ->  Result  (cost=0.01..76.19 rows=8 width=22) (actual time=0.006..0.113 rows=65 loops=1)
+                                One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
+                                Buffers: shared hit=57
+                                ->  Parallel Seq Scan on ledger_entry_default ledger_entry_13  (cost=0.01..76.17 rows=8 width=22) (actual time=0.004..0.103 rows=65 loops=1)
+                                      Filter: ((occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone) AND (tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid))
+                                      Rows Removed by Filter: 1564
+                                      Buffers: shared hit=57
+Planning Time: 0.254 ms
+Execution Time: 84.195 ms

@@ -59,3 +59,12 @@ tasks.register<BootRun>("reconcile") {
     systemProperty("spring.profiles.active", "reconcile")
     systemProperty("spring.main.web-application-type", "none")
 }
+
+tasks.register<BootRun>("bench") {
+    group = "application"
+    description = "Benchmark index and partition-pruning impact (--args=\"--runs=5\")"
+    mainClass.set("com.tenantledger.TenantLedgerApplicationKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    systemProperty("spring.profiles.active", "bench")
+    systemProperty("spring.main.web-application-type", "none")
+}

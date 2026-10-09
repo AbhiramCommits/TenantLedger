@@ -1,0 +1,88 @@
+{
+  "generatedAt" : "2026-10-09T22:00:34.430954Z",
+  "runs" : 5,
+  "warmupsPerQuery" : 1,
+  "dataset" : {
+    "tenantSlug" : "seed-tenant-1",
+    "tenantRows" : 400000,
+    "totalRows" : 2000002,
+    "accountId" : "9559169e-e8c3-4949-8443-d634d71c65bd",
+    "rangeFrom" : "2026-10-01T00:01:22Z",
+    "rangeTo" : "2027-09-30T23:59:27Z"
+  },
+  "queries" : [ {
+    "id" : "Q1",
+    "description" : "tenant+account+date-range entry page (keyset, LIMIT 100)",
+    "baseline" : {
+      "p50Ms" : 11.142542,
+      "p95Ms" : 18.754125
+    },
+    "indexed" : {
+      "p50Ms" : 2.70475,
+      "p95Ms" : 5.131042
+    },
+    "partitionPruned" : {
+      "p50Ms" : 2.2725,
+      "p95Ms" : 2.629416
+    },
+    "speedupP95" : 3.6550324476003118,
+    "partitionsScanned" : 2,
+    "partitionsPruned" : 11
+  }, {
+    "id" : "Q2",
+    "description" : "per-account monthly aggregation for one tenant (12 months)",
+    "baseline" : {
+      "p50Ms" : 116.279042,
+      "p95Ms" : 196.8715
+    },
+    "indexed" : {
+      "p50Ms" : 36.882667,
+      "p95Ms" : 39.67325
+    },
+    "partitionPruned" : {
+      "p50Ms" : 33.119917,
+      "p95Ms" : 43.481916
+    },
+    "speedupP95" : 4.96232347992665,
+    "partitionsScanned" : 13,
+    "partitionsPruned" : 0
+  }, {
+    "id" : "Q3",
+    "description" : "full-tenant reconciliation aggregation (all accounts, full range)",
+    "baseline" : {
+      "p50Ms" : 128.486042,
+      "p95Ms" : 137.8715
+    },
+    "indexed" : {
+      "p50Ms" : 156.175291,
+      "p95Ms" : 175.590958
+    },
+    "partitionPruned" : {
+      "p50Ms" : 170.831292,
+      "p95Ms" : 190.047875
+    },
+    "speedupP95" : 0.7851856472017198,
+    "partitionsScanned" : 13,
+    "partitionsPruned" : 0
+  }, {
+    "id" : "Q4",
+    "description" : "point lookup by external_ref within a tenant",
+    "baseline" : {
+      "p50Ms" : 78.77,
+      "p95Ms" : 92.872375
+    },
+    "indexed" : {
+      "p50Ms" : 0.947333,
+      "p95Ms" : 4.160125
+    },
+    "partitionPruned" : {
+      "p50Ms" : 0.531667,
+      "p95Ms" : 1.115417
+    },
+    "speedupP95" : 22.324419338361228,
+    "partitionsScanned" : 13,
+    "partitionsPruned" : 0
+  } ],
+  "totalPartitions" : 13,
+  "planFiles" : [ "bench/plans/q1_baseline.txt", "bench/plans/q1_indexed.txt", "bench/plans/q2_baseline.txt", "bench/plans/q2_indexed.txt", "bench/plans/q3_baseline.txt", "bench/plans/q3_indexed.txt", "bench/plans/q4_baseline.txt", "bench/plans/q4_indexed.txt" ]
+}
