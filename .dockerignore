@@ -1,0 +1,13 @@
+.git
+.gradle
+build
+**/build
+admin-ui/node_modules
+admin-ui/dist
+infra/.terraform
+infra/*.tfstate
+infra/*.tfstate.*
+bench/plans
+*.iml
+.idea
+.DS_Store

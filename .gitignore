@@ -15,4 +15,3 @@ infra/*.tfstate
 infra/*.tfstate.*
 infra/crash.log
 infra/crash.*.log
-infra/.terraform.lock.hcl

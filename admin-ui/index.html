@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TenantLedger admin</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>TenantLedger</h1>
+        <div class="tenant-switcher">
+          <label for="tenant-select">Tenant</label>
+          <select id="tenant-select"></select>
+          <form id="tenant-form">
+            <input id="tenant-slug" placeholder="slug" required />
+            <input id="tenant-name" placeholder="name" required />
+            <button type="submit">Add tenant</button>
+          </form>
+        </div>
+      </header>
+
+      <main>
+        <section id="entries-panel">
+          <h2>Ledger entries</h2>
+          <div class="controls">
+            <select id="account-select"></select>
+            <input id="from-input" type="datetime-local" />
+            <input id="to-input" type="datetime-local" />
+            <button id="entries-load">Load</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Occurred at</th>
+                <th>Account</th>
+                <th>Direction</th>
+                <th>Amount (minor)</th>
+                <th>External ref</th>
+                <th>Version</th>
+              </tr>
+            </thead>
+            <tbody id="entries-body"></tbody>
+          </table>
+          <div class="controls">
+            <button id="entries-prev" disabled>Previous</button>
+            <button id="entries-next" disabled>Next</button>
+          </div>
+          <p id="entries-status" class="status"></p>
+        </section>
+
+        <section id="recon-panel">
+          <h2>Reconciliation</h2>
+          <button id="recon-run">Run reconciliation</button>
+          <pre id="recon-status" class="status"></pre>
+        </section>
+
+        <section id="audit-panel">
+          <h2>Audit trail</h2>
+          <div class="controls">
+            <input id="audit-entity" placeholder="entity id (optional)" />
+            <button id="audit-load">Load</button>
+          </div>
+          <ul id="audit-list"></ul>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
