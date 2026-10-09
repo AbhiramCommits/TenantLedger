@@ -50,10 +50,12 @@ class TenantFilter(
             return
         }
         TenantContext.set(tenantId)
+        ActorContext.set(request.getHeader(ACTOR_HEADER))
         try {
             filterChain.doFilter(request, response)
         } finally {
             TenantContext.clear()
+            ActorContext.clear()
         }
     }
 
@@ -76,5 +78,6 @@ class TenantFilter(
 
     companion object {
         const val HEADER = "X-Tenant-Slug"
+        const val ACTOR_HEADER = "X-Actor"
     }
 }

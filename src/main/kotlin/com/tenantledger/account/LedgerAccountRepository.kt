@@ -56,4 +56,12 @@ class LedgerAccountRepository(private val jdbc: JdbcTemplate) {
             mapper,
             tenantId,
         )
+
+    fun findByTenantAndCode(tenantId: UUID, code: String): LedgerAccount? =
+        jdbc.query(
+            "SELECT * FROM ledger_account WHERE tenant_id = ? AND code = ?",
+            mapper,
+            tenantId,
+            code,
+        ).firstOrNull()
 }
