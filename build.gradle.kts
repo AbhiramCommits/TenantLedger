@@ -1,3 +1,5 @@
+import org.springframework.boot.gradle.tasks.run.BootRun
+
 plugins {
     kotlin("jvm") version "1.9.25"
     kotlin("plugin.spring") version "1.9.25"
@@ -38,4 +40,22 @@ dependencies {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+}
+
+tasks.register<BootRun>("seed") {
+    group = "application"
+    description = "Bulk-load synthetic ledger data (see src/main/kotlin/com/tenantledger/seed/SeedRunner.kt)"
+    mainClass.set("com.tenantledger.TenantLedgerApplicationKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    systemProperty("spring.profiles.active", "seed")
+    systemProperty("spring.main.web-application-type", "none")
+}
+
+tasks.register<BootRun>("reconcile") {
+    group = "application"
+    description = "Run reconciliation synchronously for all tenants (or --args=\"--tenant=slug\")"
+    mainClass.set("com.tenantledger.TenantLedgerApplicationKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    systemProperty("spring.profiles.active", "reconcile")
+    systemProperty("spring.main.web-application-type", "none")
 }

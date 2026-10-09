@@ -8,6 +8,9 @@ spring:
     password: ${DB_PASSWORD:tenantledger_app}
     hikari:
       maximum-pool-size: 20
+      data-source-properties:
+        # Rewrites JDBC batches into multi-row INSERTs for bulk ingest throughput.
+        reWriteBatchedInserts: true
   flyway:
     enabled: true
     locations: classpath:db/migration
