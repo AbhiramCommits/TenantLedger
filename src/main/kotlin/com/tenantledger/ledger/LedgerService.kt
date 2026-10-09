@@ -24,28 +24,32 @@ class LedgerService(
     private val audit: AuditRepository,
     private val objectMapper: ObjectMapper,
 ) {
-
     @Transactional
-    fun createSingle(key: String, request: CreateEntryRequest): IngestOutcome {
+    fun createSingle(
+        key: String,
+        request: CreateEntryRequest,
+    ): IngestOutcome {
         val tenantId = TenantContext.require()
         val hash = RequestHashing.single(request)
         maybeReplay(tenantId, key, hash)?.let { return it }
 
         val direction = normalizeDirection(request.direction)
-        val account = accounts.findByTenantAndCode(tenantId, request.accountCode)
-            ?: throw NotFoundException("Account '${request.accountCode}' not found for tenant")
+        val account =
+            accounts.findByTenantAndCode(tenantId, request.accountCode)
+                ?: throw NotFoundException("Account '${request.accountCode}' not found for tenant")
 
-        val entry = LedgerEntry(
-            id = UUID.randomUUID(),
-            tenantId = tenantId,
-            accountId = account.id,
-            occurredAt = request.occurredAt,
-            amountMinor = request.amountMinor,
-            direction = direction,
-            externalRef = request.externalRef,
-            version = 0,
-            createdAt = Instant.now(),
-        )
+        val entry =
+            LedgerEntry(
+                id = UUID.randomUUID(),
+                tenantId = tenantId,
+                accountId = account.id,
+                occurredAt = request.occurredAt,
+                amountMinor = request.amountMinor,
+                direction = direction,
+                externalRef = request.externalRef,
+                version = 0,
+                createdAt = Instant.now(),
+            )
         entries.insert(entry)
 
         val body = objectMapper.writeValueAsString(entry.toResponse(account.code))
@@ -65,7 +69,10 @@ class LedgerService(
     }
 
     @Transactional
-    fun createBatch(key: String, request: BatchRequest): IngestOutcome {
+    fun createBatch(
+        key: String,
+        request: BatchRequest,
+    ): IngestOutcome {
         val tenantId = TenantContext.require()
         if (request.entries.size > MAX_BATCH) {
             throw UnprocessableEntityException("A batch may contain at most $MAX_BATCH entries")
@@ -83,17 +90,18 @@ class LedgerService(
                 results.add(BatchRowResult(index, "REJECTED", null, reason))
             } else {
                 val account = accountByCode.getValue(row.accountCode!!)
-                val entry = LedgerEntry(
-                    id = UUID.randomUUID(),
-                    tenantId = tenantId,
-                    accountId = account.id,
-                    occurredAt = row.occurredAt!!,
-                    amountMinor = row.amountMinor!!,
-                    direction = row.direction!!.uppercase(),
-                    externalRef = row.externalRef,
-                    version = 0,
-                    createdAt = Instant.now(),
-                )
+                val entry =
+                    LedgerEntry(
+                        id = UUID.randomUUID(),
+                        tenantId = tenantId,
+                        accountId = account.id,
+                        occurredAt = row.occurredAt!!,
+                        amountMinor = row.amountMinor!!,
+                        direction = row.direction!!.uppercase(),
+                        externalRef = row.externalRef,
+                        version = 0,
+                        createdAt = Instant.now(),
+                    )
                 accepted.add(entry)
                 results.add(BatchRowResult(index, "ACCEPTED", entry.id.toString(), null))
             }
@@ -101,12 +109,13 @@ class LedgerService(
 
         entries.batchInsert(accepted)
 
-        val response = BatchResponse(
-            requested = request.entries.size,
-            accepted = accepted.size,
-            rejected = results.size - accepted.size,
-            results = results,
-        )
+        val response =
+            BatchResponse(
+                requested = request.entries.size,
+                accepted = accepted.size,
+                rejected = results.size - accepted.size,
+                results = results,
+            )
         val body = objectMapper.writeValueAsString(response)
         val storedBody = idempotency.insert(tenantId, key, hash, body)
         audit.insert(
@@ -122,20 +131,25 @@ class LedgerService(
     }
 
     @Transactional
-    fun update(id: UUID, request: UpdateEntryRequest): IngestOutcome {
+    fun update(
+        id: UUID,
+        request: UpdateEntryRequest,
+    ): IngestOutcome {
         val tenantId = TenantContext.require()
-        val before = entries.findByIdAndTenant(tenantId, id)
-            ?: throw NotFoundException("Entry $id not found")
+        val before =
+            entries.findByIdAndTenant(tenantId, id)
+                ?: throw NotFoundException("Entry $id not found")
         val direction = normalizeDirection(request.direction)
 
-        val affected = entries.updateOptimistic(
-            tenantId = tenantId,
-            id = id,
-            expectedVersion = request.version,
-            amountMinor = request.amountMinor,
-            direction = direction,
-            externalRef = request.externalRef,
-        )
+        val affected =
+            entries.updateOptimistic(
+                tenantId = tenantId,
+                id = id,
+                expectedVersion = request.version,
+                amountMinor = request.amountMinor,
+                direction = direction,
+                externalRef = request.externalRef,
+            )
         if (affected == 0) {
             val currentVersion = entries.findByIdAndTenant(tenantId, id)?.version ?: 0
             throw ConflictException(
@@ -169,32 +183,39 @@ class LedgerService(
         if (accountCode.isNullOrBlank()) {
             throw BadRequestException("accountCode query parameter is required")
         }
-        val account = accounts.findByTenantAndCode(tenantId, accountCode)
-            ?: throw NotFoundException("Account '$accountCode' not found for tenant")
+        val account =
+            accounts.findByTenantAndCode(tenantId, accountCode)
+                ?: throw NotFoundException("Account '$accountCode' not found for tenant")
 
         val safeLimit = limit.coerceIn(1, MAX_PAGE_SIZE)
         val decoded = decodeCursor(cursor)
-        val rows = entries.page(
-            tenantId = tenantId,
-            accountId = account.id,
-            from = from ?: Instant.EPOCH,
-            to = to ?: FAR_FUTURE,
-            cursorOccurredAt = decoded?.first,
-            cursorId = decoded?.second,
-            limitPlusOne = safeLimit + 1,
-        )
+        val rows =
+            entries.page(
+                tenantId = tenantId,
+                accountId = account.id,
+                from = from ?: Instant.EPOCH,
+                to = to ?: FAR_FUTURE,
+                cursorOccurredAt = decoded?.first,
+                cursorId = decoded?.second,
+                limitPlusOne = safeLimit + 1,
+            )
         val hasMore = rows.size > safeLimit
         val pageRows = if (hasMore) rows.subList(0, safeLimit) else rows
-        val nextCursor = if (hasMore && pageRows.isNotEmpty()) {
-            val last = pageRows.last().entry
-            encodeCursor(last.occurredAt, last.id)
-        } else {
-            null
-        }
+        val nextCursor =
+            if (hasMore && pageRows.isNotEmpty()) {
+                val last = pageRows.last().entry
+                encodeCursor(last.occurredAt, last.id)
+            } else {
+                null
+            }
         return EntryPage(pageRows.map { it.entry.toResponse(it.accountCode) }, nextCursor)
     }
 
-    private fun maybeReplay(tenantId: UUID, key: String, hash: String): IngestOutcome? {
+    private fun maybeReplay(
+        tenantId: UUID,
+        key: String,
+        hash: String,
+    ): IngestOutcome? {
         val existing = idempotency.find(tenantId, key) ?: return null
         if (existing.requestHash != hash) {
             throw ConflictException(
@@ -204,7 +225,10 @@ class LedgerService(
         return IngestOutcome(existing.responseBody, replayed = true, created = false)
     }
 
-    private fun validateBatchRow(row: BatchEntry, accountByCode: Map<String, LedgerAccount>): String? {
+    private fun validateBatchRow(
+        row: BatchEntry,
+        accountByCode: Map<String, LedgerAccount>,
+    ): String? {
         if (row.accountCode.isNullOrBlank()) return "accountCode is required"
         if (!accountByCode.containsKey(row.accountCode)) return "unknown account code '${row.accountCode}'"
         if (row.occurredAt == null) return "occurredAt is required"
@@ -221,7 +245,10 @@ class LedgerService(
         return direction
     }
 
-    private fun encodeCursor(occurredAt: Instant, id: UUID): String {
+    private fun encodeCursor(
+        occurredAt: Instant,
+        id: UUID,
+    ): String {
         val raw = "${occurredAt.epochSecond}:${occurredAt.nano}:$id"
         return Base64.getUrlEncoder().withoutPadding().encodeToString(raw.toByteArray())
     }

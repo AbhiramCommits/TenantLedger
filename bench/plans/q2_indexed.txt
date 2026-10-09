@@ -1,138 +1,138 @@
-HashAggregate  (cost=39355.50..39379.50 rows=1600 width=46) (actual time=38.158..38.176 rows=26 loops=1)
+HashAggregate  (cost=39513.39..39737.01 rows=14908 width=46) (actual time=34.212..34.294 rows=26 loops=1)
   Group Key: (date_trunc('month'::text, ledger_entry.occurred_at)), ledger_entry.direction
-  Batches: 1  Memory Usage: 73kB
+  Batches: 1  Memory Usage: 793kB
   Buffers: shared hit=7693
-  ->  Append  (cost=61.08..39235.50 rows=16000 width=22) (actual time=0.337..30.454 rows=80256 loops=1)
+  ->  Append  (cost=61.09..39392.68 rows=16094 width=22) (actual time=0.286..26.865 rows=80256 loops=1)
         Buffers: shared hit=7693
-        ->  Result  (cost=61.08..3319.54 rows=1354 width=22) (actual time=0.336..2.138 rows=6633 loops=1)
+        ->  Result  (cost=61.09..3319.58 rows=1355 width=22) (actual time=0.286..1.948 rows=6633 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=650
-              ->  Bitmap Heap Scan on ledger_entry_2026_10 ledger_entry_1  (cost=61.08..3316.16 rows=1354 width=22) (actual time=0.334..1.360 rows=6633 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2026_10 ledger_entry_1  (cost=61.09..3316.19 rows=1355 width=22) (actual time=0.284..1.144 rows=6633 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=600
                     Buffers: shared hit=650
-                    ->  Bitmap Index Scan on ledger_entry_2026_10_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.73 rows=1354 width=0) (actual time=0.295..0.295 rows=6633 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2026_10_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.74 rows=1355 width=0) (actual time=0.251..0.251 rows=6633 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=50
-        ->  Result  (cost=61.38..3314.30 rows=1374 width=22) (actual time=0.309..1.989 rows=6684 loops=1)
+        ->  Result  (cost=60.13..3181.81 rows=1292 width=22) (actual time=0.283..1.913 rows=6684 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=635
-              ->  Bitmap Heap Scan on ledger_entry_2026_11 ledger_entry_2  (cost=61.38..3310.87 rows=1374 width=22) (actual time=0.307..1.235 rows=6684 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2026_11 ledger_entry_2  (cost=60.13..3178.58 rows=1292 width=22) (actual time=0.282..1.151 rows=6684 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=585
                     Buffers: shared hit=635
-                    ->  Bitmap Index Scan on ledger_entry_2026_11_tenant_id_account_id_occurred_at_idx  (cost=0.00..61.03 rows=1374 width=0) (actual time=0.273..0.273 rows=6684 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2026_11_tenant_id_account_id_occurred_at_idx  (cost=0.00..59.80 rows=1292 width=0) (actual time=0.249..0.250 rows=6684 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=50
-        ->  Result  (cost=66.09..3424.43 rows=1420 width=22) (actual time=0.302..2.446 rows=7008 loops=1)
+        ->  Result  (cost=65.83..3398.64 rows=1403 width=22) (actual time=0.297..2.020 rows=7008 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=655
-              ->  Bitmap Heap Scan on ledger_entry_2026_12 ledger_entry_3  (cost=66.09..3420.88 rows=1420 width=22) (actual time=0.301..1.525 rows=7008 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2026_12 ledger_entry_3  (cost=65.83..3395.14 rows=1403 width=22) (actual time=0.296..1.210 rows=7008 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=602
                     Buffers: shared hit=655
-                    ->  Bitmap Index Scan on ledger_entry_2026_12_tenant_id_account_id_occurred_at_idx  (cost=0.00..65.72 rows=1420 width=0) (actual time=0.266..0.267 rows=7008 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2026_12_tenant_id_account_id_occurred_at_idx  (cost=0.00..65.47 rows=1403 width=0) (actual time=0.264..0.264 rows=7008 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=53
-        ->  Result  (cost=60.51..3253.74 rows=1317 width=22) (actual time=0.460..2.670 rows=6723 loops=1)
+        ->  Result  (cost=60.26..3225.05 rows=1300 width=22) (actual time=0.287..1.853 rows=6723 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=653
-              ->  Bitmap Heap Scan on ledger_entry_2027_01 ledger_entry_4  (cost=60.51..3250.45 rows=1317 width=22) (actual time=0.456..1.768 rows=6723 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2027_01 ledger_entry_4  (cost=60.26..3221.80 rows=1300 width=22) (actual time=0.287..1.069 rows=6723 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=602
                     Buffers: shared hit=653
-                    ->  Bitmap Index Scan on ledger_entry_2027_01_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.18 rows=1317 width=0) (actual time=0.415..0.415 rows=6723 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2027_01_tenant_id_account_id_occurred_at_idx  (cost=0.00..59.92 rows=1300 width=0) (actual time=0.253..0.253 rows=6723 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=51
-        ->  Result  (cost=59.75..3072.38 rows=1267 width=22) (actual time=0.337..2.167 rows=6329 loops=1)
+        ->  Result  (cost=54.73..2959.56 rows=1200 width=22) (actual time=0.265..1.804 rows=6329 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=595
-              ->  Bitmap Heap Scan on ledger_entry_2027_02 ledger_entry_5  (cost=59.75..3069.21 rows=1267 width=22) (actual time=0.333..1.390 rows=6329 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2027_02 ledger_entry_5  (cost=54.73..2956.56 rows=1200 width=22) (actual time=0.264..1.048 rows=6329 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=547
                     Buffers: shared hit=595
-                    ->  Bitmap Index Scan on ledger_entry_2027_02_tenant_id_account_id_occurred_at_idx  (cost=0.00..59.43 rows=1267 width=0) (actual time=0.298..0.298 rows=6329 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2027_02_tenant_id_account_id_occurred_at_idx  (cost=0.00..54.42 rows=1200 width=0) (actual time=0.232..0.232 rows=6329 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=48
-        ->  Result  (cost=59.69..3161.85 rows=1263 width=22) (actual time=0.319..2.182 rows=6840 loops=1)
+        ->  Result  (cost=65.87..3401.48 rows=1406 width=22) (actual time=0.284..2.461 rows=6840 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=651
-              ->  Bitmap Heap Scan on ledger_entry_2027_03 ledger_entry_6  (cost=59.69..3158.69 rows=1263 width=22) (actual time=0.317..1.378 rows=6840 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2027_03 ledger_entry_6  (cost=65.87..3397.96 rows=1406 width=22) (actual time=0.283..1.384 rows=6840 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=599
                     Buffers: shared hit=651
-                    ->  Bitmap Index Scan on ledger_entry_2027_03_tenant_id_account_id_occurred_at_idx  (cost=0.00..59.37 rows=1263 width=0) (actual time=0.279..0.280 rows=6840 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2027_03_tenant_id_account_id_occurred_at_idx  (cost=0.00..65.51 rows=1406 width=0) (actual time=0.251..0.251 rows=6840 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=52
-        ->  Result  (cost=60.27..3192.12 rows=1301 width=22) (actual time=0.296..2.231 rows=6514 loops=1)
+        ->  Result  (cost=60.38..3204.23 rows=1308 width=22) (actual time=0.273..1.961 rows=6514 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=633
-              ->  Bitmap Heap Scan on ledger_entry_2027_04 ledger_entry_7  (cost=60.27..3188.87 rows=1301 width=22) (actual time=0.295..1.364 rows=6514 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2027_04 ledger_entry_7  (cost=60.38..3200.96 rows=1308 width=22) (actual time=0.272..1.207 rows=6514 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=583
                     Buffers: shared hit=633
-                    ->  Bitmap Index Scan on ledger_entry_2027_04_tenant_id_account_id_occurred_at_idx  (cost=0.00..59.94 rows=1301 width=0) (actual time=0.259..0.259 rows=6514 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2027_04_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.04 rows=1308 width=0) (actual time=0.240..0.240 rows=6514 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=50
-        ->  Result  (cost=60.88..3297.41 rows=1341 width=22) (actual time=0.329..2.758 rows=6791 loops=1)
+        ->  Result  (cost=61.29..3341.89 rows=1368 width=22) (actual time=0.288..1.963 rows=6791 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=654
-              ->  Bitmap Heap Scan on ledger_entry_2027_05 ledger_entry_8  (cost=60.88..3294.05 rows=1341 width=22) (actual time=0.327..1.693 rows=6791 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2027_05 ledger_entry_8  (cost=61.29..3338.47 rows=1368 width=22) (actual time=0.287..1.149 rows=6791 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=603
                     Buffers: shared hit=654
-                    ->  Bitmap Index Scan on ledger_entry_2027_05_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.54 rows=1341 width=0) (actual time=0.290..0.290 rows=6791 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2027_05_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.94 rows=1368 width=0) (actual time=0.255..0.255 rows=6791 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=51
-        ->  Result  (cost=61.00..3277.20 rows=1349 width=22) (actual time=0.325..2.400 rows=6604 loops=1)
+        ->  Result  (cost=60.67..3241.14 rows=1327 width=22) (actual time=0.272..1.933 rows=6604 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=630
-              ->  Bitmap Heap Scan on ledger_entry_2027_06 ledger_entry_9  (cost=61.00..3273.82 rows=1349 width=22) (actual time=0.323..1.570 rows=6604 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2027_06 ledger_entry_9  (cost=60.67..3237.82 rows=1327 width=22) (actual time=0.271..1.170 rows=6604 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=580
                     Buffers: shared hit=630
-                    ->  Bitmap Index Scan on ledger_entry_2027_06_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.66 rows=1349 width=0) (actual time=0.283..0.283 rows=6604 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2027_06_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.33 rows=1327 width=0) (actual time=0.238..0.238 rows=6604 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=50
-        ->  Result  (cost=60.70..3277.60 rows=1329 width=22) (actual time=0.318..2.181 rows=6776 loops=1)
+        ->  Result  (cost=60.56..3263.28 rows=1320 width=22) (actual time=0.287..1.988 rows=6776 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=650
-              ->  Bitmap Heap Scan on ledger_entry_2027_07 ledger_entry_10  (cost=60.70..3274.27 rows=1329 width=22) (actual time=0.316..1.372 rows=6776 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2027_07 ledger_entry_10  (cost=60.56..3259.98 rows=1320 width=22) (actual time=0.286..1.176 rows=6776 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=599
                     Buffers: shared hit=650
-                    ->  Bitmap Index Scan on ledger_entry_2027_07_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.36 rows=1329 width=0) (actual time=0.279..0.279 rows=6776 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2027_07_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.22 rows=1320 width=0) (actual time=0.253..0.253 rows=6776 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=51
-        ->  Result  (cost=60.83..3287.56 rows=1338 width=22) (actual time=0.329..2.144 rows=6873 loops=1)
+        ->  Result  (cost=66.82..3498.18 rows=1468 width=22) (actual time=0.287..2.019 rows=6873 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=651
-              ->  Bitmap Heap Scan on ledger_entry_2027_08 ledger_entry_11  (cost=60.83..3284.22 rows=1338 width=22) (actual time=0.323..1.331 rows=6873 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2027_08 ledger_entry_11  (cost=66.82..3494.51 rows=1468 width=22) (actual time=0.286..1.190 rows=6873 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=599
                     Buffers: shared hit=651
-                    ->  Bitmap Index Scan on ledger_entry_2027_08_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.49 rows=1338 width=0) (actual time=0.287..0.287 rows=6873 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2027_08_tenant_id_account_id_occurred_at_idx  (cost=0.00..66.44 rows=1468 width=0) (actual time=0.254..0.254 rows=6873 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=52
-        ->  Result  (cost=60.77..3241.11 rows=1334 width=22) (actual time=0.286..1.904 rows=6416 loops=1)
+        ->  Result  (cost=60.77..3241.11 rows=1334 width=22) (actual time=0.280..1.897 rows=6416 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=627
-              ->  Bitmap Heap Scan on ledger_entry_2027_09 ledger_entry_12  (cost=60.77..3237.77 rows=1334 width=22) (actual time=0.285..1.150 rows=6416 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_2027_09 ledger_entry_12  (cost=60.77..3237.77 rows=1334 width=22) (actual time=0.278..1.149 rows=6416 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=578
                     Buffers: shared hit=627
-                    ->  Bitmap Index Scan on ledger_entry_2027_09_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.43 rows=1334 width=0) (actual time=0.250..0.251 rows=6416 loops=1)
+                    ->  Bitmap Index Scan on ledger_entry_2027_09_tenant_id_account_id_occurred_at_idx  (cost=0.00..60.43 rows=1334 width=0) (actual time=0.245..0.245 rows=6416 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=49
-        ->  Result  (cost=4.49..36.26 rows=13 width=22) (actual time=0.009..0.025 rows=65 loops=1)
+        ->  Result  (cost=4.49..36.26 rows=13 width=22) (actual time=0.008..0.024 rows=65 loops=1)
               One-Time Filter: ((current_setting('app.tenant_id'::text, true))::uuid = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid)
               Buffers: shared hit=9
-              ->  Bitmap Heap Scan on ledger_entry_default ledger_entry_13  (cost=4.49..36.23 rows=13 width=22) (actual time=0.008..0.016 rows=65 loops=1)
+              ->  Bitmap Heap Scan on ledger_entry_default ledger_entry_13  (cost=4.49..36.23 rows=13 width=22) (actual time=0.007..0.015 rows=65 loops=1)
                     Recheck Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                     Heap Blocks: exact=7
                     Buffers: shared hit=9
                     ->  Bitmap Index Scan on ledger_entry_default_tenant_id_account_id_occurred_at_idx  (cost=0.00..4.47 rows=13 width=0) (actual time=0.005..0.005 rows=65 loops=1)
                           Index Cond: ((tenant_id = '95e6a1a3-dc5a-4970-a5aa-808bdec0b930'::uuid) AND (account_id = '9559169e-e8c3-4949-8443-d634d71c65bd'::uuid) AND (occurred_at >= '2026-09-30 17:01:22-07'::timestamp with time zone) AND (occurred_at < '2027-09-30 16:59:27-07'::timestamp with time zone))
                           Buffers: shared hit=2
-Planning Time: 0.362 ms
-Execution Time: 38.241 ms
+Planning Time: 0.318 ms
+Execution Time: 34.347 ms

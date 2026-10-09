@@ -1,7 +1,7 @@
 {
-  "generatedAt" : "2026-10-09T22:00:34.430954Z",
+  "generatedAt" : "2026-10-09T22:08:41.958417Z",
   "runs" : 5,
-  "warmupsPerQuery" : 1,
+  "warmupsPerQuery" : 2,
   "dataset" : {
     "tenantSlug" : "seed-tenant-1",
     "tenantRows" : 400000,
@@ -14,72 +14,72 @@
     "id" : "Q1",
     "description" : "tenant+account+date-range entry page (keyset, LIMIT 100)",
     "baseline" : {
-      "p50Ms" : 11.142542,
-      "p95Ms" : 18.754125
+      "p50Ms" : 8.067625,
+      "p95Ms" : 8.613875
     },
     "indexed" : {
-      "p50Ms" : 2.70475,
-      "p95Ms" : 5.131042
+      "p50Ms" : 0.693542,
+      "p95Ms" : 0.89375
     },
     "partitionPruned" : {
-      "p50Ms" : 2.2725,
-      "p95Ms" : 2.629416
+      "p50Ms" : 0.676417,
+      "p95Ms" : 0.698125
     },
-    "speedupP95" : 3.6550324476003118,
+    "speedupP95" : 9.637902097902098,
     "partitionsScanned" : 2,
     "partitionsPruned" : 11
   }, {
     "id" : "Q2",
     "description" : "per-account monthly aggregation for one tenant (12 months)",
     "baseline" : {
-      "p50Ms" : 116.279042,
-      "p95Ms" : 196.8715
+      "p50Ms" : 78.717458,
+      "p95Ms" : 92.037375
     },
     "indexed" : {
-      "p50Ms" : 36.882667,
-      "p95Ms" : 39.67325
+      "p50Ms" : 25.802458,
+      "p95Ms" : 27.174583
     },
     "partitionPruned" : {
-      "p50Ms" : 33.119917,
-      "p95Ms" : 43.481916
+      "p50Ms" : 25.374375,
+      "p95Ms" : 25.647042
     },
-    "speedupP95" : 4.96232347992665,
+    "speedupP95" : 3.386891898212385,
     "partitionsScanned" : 13,
     "partitionsPruned" : 0
   }, {
     "id" : "Q3",
     "description" : "full-tenant reconciliation aggregation (all accounts, full range)",
     "baseline" : {
-      "p50Ms" : 128.486042,
-      "p95Ms" : 137.8715
+      "p50Ms" : 250.537542,
+      "p95Ms" : 298.126584
     },
     "indexed" : {
-      "p50Ms" : 156.175291,
-      "p95Ms" : 175.590958
+      "p50Ms" : 109.411291,
+      "p95Ms" : 109.94575
     },
     "partitionPruned" : {
-      "p50Ms" : 170.831292,
-      "p95Ms" : 190.047875
+      "p50Ms" : 145.14625,
+      "p95Ms" : 174.897791
     },
-    "speedupP95" : 0.7851856472017198,
+    "speedupP95" : 2.7115789741759,
     "partitionsScanned" : 13,
     "partitionsPruned" : 0
   }, {
     "id" : "Q4",
     "description" : "point lookup by external_ref within a tenant",
     "baseline" : {
-      "p50Ms" : 78.77,
-      "p95Ms" : 92.872375
+      "p50Ms" : 63.364708,
+      "p95Ms" : 71.757042
     },
     "indexed" : {
-      "p50Ms" : 0.947333,
-      "p95Ms" : 4.160125
+      "p50Ms" : 0.713834,
+      "p95Ms" : 0.763792
     },
     "partitionPruned" : {
-      "p50Ms" : 0.531667,
-      "p95Ms" : 1.115417
+      "p50Ms" : 0.885167,
+      "p95Ms" : 0.921791
     },
-    "speedupP95" : 22.324419338361228,
+    "speedupP95" : 93.9484074198211,
     "partitionsScanned" : 13,
     "partitionsPruned" : 0
   } ],

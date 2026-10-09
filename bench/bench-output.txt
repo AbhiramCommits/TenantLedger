@@ -1,7 +1,7 @@
 > Task :checkKotlinGradlePluginConfigurationErrors
-> Task :processResources UP-TO-DATE
-> Task :compileKotlin
+> Task :compileKotlin UP-TO-DATE
 > Task :compileJava NO-SOURCE
+> Task :processResources UP-TO-DATE
 > Task :classes UP-TO-DATE
 
 > Task :bench
@@ -15,32 +15,32 @@
 
  :: Spring Boot ::                (v3.3.5)
 
-2026-10-09T15:00:21.942-07:00  INFO 28664 --- [tenantledger] [           main] c.t.TenantLedgerApplicationKt            : Starting TenantLedgerApplicationKt using Java 21.0.9 with PID 28664 (/Users/abhiramkasireddi/TenantLedger/build/classes/kotlin/main started by abhiramkasireddi in /Users/abhiramkasireddi/TenantLedger)
-2026-10-09T15:00:21.944-07:00  INFO 28664 --- [tenantledger] [           main] c.t.TenantLedgerApplicationKt            : The following 1 profile is active: "bench"
-2026-10-09T15:00:22.516-07:00  INFO 28664 --- [tenantledger] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/tenantledger (PostgreSQL 16.15)
-2026-10-09T15:00:22.546-07:00  INFO 28664 --- [tenantledger] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.019s)
-2026-10-09T15:00:22.565-07:00  INFO 28664 --- [tenantledger] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 4
-2026-10-09T15:00:22.567-07:00  INFO 28664 --- [tenantledger] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
-2026-10-09T15:00:22.759-07:00  INFO 28664 --- [tenantledger] [           main] c.t.TenantLedgerApplicationKt            : Started TenantLedgerApplicationKt in 0.978 seconds (process running for 1.122)
-2026-10-09T15:00:22.763-07:00  INFO 28664 --- [tenantledger] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-10-09T15:00:22.783-07:00  INFO 28664 --- [tenantledger] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@27e44e9c
-2026-10-09T15:00:22.785-07:00  INFO 28664 --- [tenantledger] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-09T15:08:28.158-07:00  INFO 49193 --- [tenantledger] [           main] c.t.TenantLedgerApplicationKt            : Starting TenantLedgerApplicationKt using Java 21.0.9 with PID 49193 (/Users/abhiramkasireddi/TenantLedger/build/classes/kotlin/main started by abhiramkasireddi in /Users/abhiramkasireddi/TenantLedger)
+2026-10-09T15:08:28.159-07:00  INFO 49193 --- [tenantledger] [           main] c.t.TenantLedgerApplicationKt            : The following 1 profile is active: "bench"
+2026-10-09T15:08:28.653-07:00  INFO 49193 --- [tenantledger] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/tenantledger (PostgreSQL 16.15)
+2026-10-09T15:08:28.686-07:00  INFO 49193 --- [tenantledger] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.015s)
+2026-10-09T15:08:28.709-07:00  INFO 49193 --- [tenantledger] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 4
+2026-10-09T15:08:28.710-07:00  INFO 49193 --- [tenantledger] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-10-09T15:08:28.877-07:00  INFO 49193 --- [tenantledger] [           main] c.t.TenantLedgerApplicationKt            : Started TenantLedgerApplicationKt in 0.848 seconds (process running for 0.957)
+2026-10-09T15:08:28.879-07:00  INFO 49193 --- [tenantledger] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-09T15:08:28.901-07:00  INFO 49193 --- [tenantledger] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4eb9ae4d
+2026-10-09T15:08:28.902-07:00  INFO 49193 --- [tenantledger] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
 Benchmarking tenant=seed-tenant-1 tenantRows=400000 totalRows=2000002 account=9559169e-e8c3-4949-8443-d634d71c65bd runs=5 (+1 warmup)
-A baseline Q1: p50=11.14ms p95=18.75ms
-A baseline Q2: p50=116.28ms p95=196.87ms
-A baseline Q3: p50=128.49ms p95=137.87ms
-A baseline Q4: p50=78.77ms p95=92.87ms
-B indexed  Q1: p50=2.70ms p95=5.13ms
-B indexed  Q2: p50=36.88ms p95=39.67ms
-B indexed  Q3: p50=156.18ms p95=175.59ms
-B indexed  Q4: p50=0.95ms p95=4.16ms
-C pruned   Q1: p50=2.27ms p95=2.63ms partitionsScanned=2/13 [ledger_entry_2026_10, ledger_entry_default]
-C pruned   Q2: p50=33.12ms p95=43.48ms partitionsScanned=13/13 [ledger_entry_2026_10, ledger_entry_2026_11, ledger_entry_2026_12, ledger_entry_2027_01, ledger_entry_2027_02, ledger_entry_2027_03, ledger_entry_2027_04, ledger_entry_2027_05, ledger_entry_2027_06, ledger_entry_2027_07, ledger_entry_2027_08, ledger_entry_2027_09, ledger_entry_default]
-C pruned   Q3: p50=170.83ms p95=190.05ms partitionsScanned=13/13 [ledger_entry_2026_10, ledger_entry_2026_11, ledger_entry_2026_12, ledger_entry_2027_01, ledger_entry_2027_02, ledger_entry_2027_03, ledger_entry_2027_04, ledger_entry_2027_05, ledger_entry_2027_06, ledger_entry_2027_07, ledger_entry_2027_08, ledger_entry_2027_09, ledger_entry_default]
-C pruned   Q4: p50=0.53ms p95=1.12ms partitionsScanned=13/13 [ledger_entry_2026_10, ledger_entry_2026_11, ledger_entry_2026_12, ledger_entry_2027_01, ledger_entry_2027_02, ledger_entry_2027_03, ledger_entry_2027_04, ledger_entry_2027_05, ledger_entry_2027_06, ledger_entry_2027_07, ledger_entry_2027_08, ledger_entry_2027_09, ledger_entry_default]
+A baseline Q1: p50=8.07ms p95=8.61ms
+A baseline Q2: p50=78.72ms p95=92.04ms
+A baseline Q3: p50=250.54ms p95=298.13ms
+A baseline Q4: p50=63.36ms p95=71.76ms
+B indexed  Q1: p50=0.69ms p95=0.89ms
+B indexed  Q2: p50=25.80ms p95=27.17ms
+B indexed  Q3: p50=109.41ms p95=109.95ms
+B indexed  Q4: p50=0.71ms p95=0.76ms
+C pruned   Q1: p50=0.68ms p95=0.70ms partitionsScanned=2/13 [ledger_entry_2026_10, ledger_entry_default]
+C pruned   Q2: p50=25.37ms p95=25.65ms partitionsScanned=13/13 [ledger_entry_2026_10, ledger_entry_2026_11, ledger_entry_2026_12, ledger_entry_2027_01, ledger_entry_2027_02, ledger_entry_2027_03, ledger_entry_2027_04, ledger_entry_2027_05, ledger_entry_2027_06, ledger_entry_2027_07, ledger_entry_2027_08, ledger_entry_2027_09, ledger_entry_default]
+C pruned   Q3: p50=145.15ms p95=174.90ms partitionsScanned=13/13 [ledger_entry_2026_10, ledger_entry_2026_11, ledger_entry_2026_12, ledger_entry_2027_01, ledger_entry_2027_02, ledger_entry_2027_03, ledger_entry_2027_04, ledger_entry_2027_05, ledger_entry_2027_06, ledger_entry_2027_07, ledger_entry_2027_08, ledger_entry_2027_09, ledger_entry_default]
+C pruned   Q4: p50=0.89ms p95=0.92ms partitionsScanned=13/13 [ledger_entry_2026_10, ledger_entry_2026_11, ledger_entry_2026_12, ledger_entry_2027_01, ledger_entry_2027_02, ledger_entry_2027_03, ledger_entry_2027_04, ledger_entry_2027_05, ledger_entry_2027_06, ledger_entry_2027_07, ledger_entry_2027_08, ledger_entry_2027_09, ledger_entry_default]
 Wrote bench/results.json, bench/results.md and 8 EXPLAIN plans
-2026-10-09T15:00:34.544-07:00  INFO 28664 --- [tenantledger] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-10-09T15:00:34.547-07:00  INFO 28664 --- [tenantledger] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-10-09T15:08:42.006-07:00  INFO 49193 --- [tenantledger] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-09T15:08:42.010-07:00  INFO 49193 --- [tenantledger] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
 
 [Incubating] Problems report is available at: file:///Users/abhiramkasireddi/TenantLedger/build/reports/problems/problems-report.html
 
@@ -51,4 +51,4 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
 BUILD SUCCESSFUL in 14s
-4 actionable tasks: 3 executed, 1 up-to-date
+4 actionable tasks: 2 executed, 2 up-to-date

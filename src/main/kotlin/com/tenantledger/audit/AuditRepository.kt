@@ -19,21 +19,23 @@ data class AuditEvent(
 )
 
 @Repository
-class AuditRepository(private val jdbc: JdbcTemplate) {
-
-    private val mapper = RowMapper { rs, _ ->
-        AuditEvent(
-            id = rs.getLong("id"),
-            tenantId = rs.getObject("tenant_id", UUID::class.java),
-            actor = rs.getString("actor"),
-            action = rs.getString("action"),
-            entityType = rs.getString("entity_type"),
-            entityId = rs.getString("entity_id"),
-            beforeJson = rs.getString("before_json"),
-            afterJson = rs.getString("after_json"),
-            at = rs.getTimestamp("at").toInstant(),
-        )
-    }
+class AuditRepository(
+    private val jdbc: JdbcTemplate,
+) {
+    private val mapper =
+        RowMapper { rs, _ ->
+            AuditEvent(
+                id = rs.getLong("id"),
+                tenantId = rs.getObject("tenant_id", UUID::class.java),
+                actor = rs.getString("actor"),
+                action = rs.getString("action"),
+                entityType = rs.getString("entity_type"),
+                entityId = rs.getString("entity_id"),
+                beforeJson = rs.getString("before_json"),
+                afterJson = rs.getString("after_json"),
+                at = rs.getTimestamp("at").toInstant(),
+            )
+        }
 
     fun insert(
         tenantId: UUID,
@@ -60,7 +62,11 @@ class AuditRepository(private val jdbc: JdbcTemplate) {
         )
     }
 
-    fun findByEntity(tenantId: UUID, entityId: String, limit: Int): List<AuditEvent> =
+    fun findByEntity(
+        tenantId: UUID,
+        entityId: String,
+        limit: Int,
+    ): List<AuditEvent> =
         jdbc.query(
             """
             SELECT * FROM audit_event
@@ -74,7 +80,10 @@ class AuditRepository(private val jdbc: JdbcTemplate) {
             limit,
         )
 
-    fun findAll(tenantId: UUID, limit: Int): List<AuditEvent> =
+    fun findAll(
+        tenantId: UUID,
+        limit: Int,
+    ): List<AuditEvent> =
         jdbc.query(
             "SELECT * FROM audit_event WHERE tenant_id = ? ORDER BY id DESC LIMIT ?",
             mapper,
@@ -82,7 +91,10 @@ class AuditRepository(private val jdbc: JdbcTemplate) {
             limit,
         )
 
-    fun countForEntity(tenantId: UUID, entityId: String): Long =
+    fun countForEntity(
+        tenantId: UUID,
+        entityId: String,
+    ): Long =
         jdbc.queryForObject(
             "SELECT count(*) FROM audit_event WHERE tenant_id = ? AND entity_id = ?",
             Long::class.java,

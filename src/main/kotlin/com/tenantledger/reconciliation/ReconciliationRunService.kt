@@ -14,13 +14,16 @@ class ReconciliationRunService(
     private val reconciliationService: ReconciliationService,
     @Qualifier("reconciliationExecutor") private val executor: Executor,
 ) {
-
     /**
      * Persists a RUNNING run and kicks the heavy work onto the reconciliation
      * executor. The worker restores the tenant context because thread-locals do
      * not propagate across threads (and RLS needs app.tenant_id set).
      */
-    fun start(tenantId: UUID, from: Instant, to: Instant): ReconciliationRun {
+    fun start(
+        tenantId: UUID,
+        from: Instant,
+        to: Instant,
+    ): ReconciliationRun {
         val runId = runRepository.insertRunning(tenantId, from, to)
         executor.execute {
             TenantContext.set(tenantId)
@@ -37,8 +40,13 @@ class ReconciliationRunService(
         return runRepository.findById(tenantId, runId)!!
     }
 
-    fun get(tenantId: UUID, id: UUID): ReconciliationRun? = runRepository.findById(tenantId, id)
+    fun get(
+        tenantId: UUID,
+        id: UUID,
+    ): ReconciliationRun? = runRepository.findById(tenantId, id)
 
-    fun list(tenantId: UUID, limit: Int): List<ReconciliationRun> =
-        runRepository.list(tenantId, limit.coerceIn(1, 200))
+    fun list(
+        tenantId: UUID,
+        limit: Int,
+    ): List<ReconciliationRun> = runRepository.list(tenantId, limit.coerceIn(1, 200))
 }

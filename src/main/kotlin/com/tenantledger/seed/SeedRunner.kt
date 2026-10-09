@@ -33,7 +33,6 @@ class SeedRunner(
     private val tenantRepository: TenantRepository,
     private val accountRepository: LedgerAccountRepository,
 ) : ApplicationRunner {
-
     override fun run(args: ApplicationArguments) {
         val tenants = args.getOptionValues("tenants")?.firstOrNull()?.toInt() ?: 5
         val entries = args.getOptionValues("entries")?.firstOrNull()?.toLong() ?: 2_000_000L
@@ -41,25 +40,32 @@ class SeedRunner(
         val accountsPerTenant = args.getOptionValues("accounts")?.firstOrNull()?.toInt() ?: 5
         val fresh = args.containsOption("fresh")
 
-        val start = LocalDate.now(ZoneOffset.UTC).withDayOfMonth(1).atStartOfDay(ZoneOffset.UTC).toInstant()
+        val start =
+            LocalDate
+                .now(ZoneOffset.UTC)
+                .withDayOfMonth(1)
+                .atStartOfDay(ZoneOffset.UTC)
+                .toInstant()
         val end = start.atZone(ZoneOffset.UTC).plusMonths(months.toLong()).toInstant()
 
         println("Seeding $entries entries across $tenants tenants over [$start, $end), fresh=$fresh")
 
-        val fixtures = (1..tenants).map { index ->
-            val slug = "seed-tenant-$index"
-            val tenant = tenantRepository.findBySlug(slug) ?: tenantRepository.insert(slug, "Seed Tenant $index")
-            TenantContext.set(tenant.id)
-            if (fresh) {
-                clearTenant(tenant.id)
+        val fixtures =
+            (1..tenants).map { index ->
+                val slug = "seed-tenant-$index"
+                val tenant = tenantRepository.findBySlug(slug) ?: tenantRepository.insert(slug, "Seed Tenant $index")
+                TenantContext.set(tenant.id)
+                if (fresh) {
+                    clearTenant(tenant.id)
+                }
+                val accounts =
+                    (1..accountsPerTenant).map { a ->
+                        accountRepository.findByTenantAndCode(tenant.id, "ACC-$a")
+                            ?: accountRepository.insert(tenant.id, "ACC-$a", "USD")
+                    }
+                TenantContext.clear()
+                SeedTenant(tenant.id, slug, accounts.map { it.id })
             }
-            val accounts = (1..accountsPerTenant).map { a ->
-                accountRepository.findByTenantAndCode(tenant.id, "ACC-$a")
-                    ?: accountRepository.insert(tenant.id, "ACC-$a", "USD")
-            }
-            TenantContext.clear()
-            SeedTenant(tenant.id, slug, accounts.map { it.id })
-        }
 
         val startNanos = System.nanoTime()
         var written = 0L
@@ -72,7 +78,7 @@ class SeedRunner(
         }
         val elapsedMs = (System.nanoTime() - startNanos) / 1_000_000
         val rowsPerSec = if (elapsedMs == 0L) written else written * 1000 / elapsedMs
-        println("Seeded $written rows in ${elapsedMs}ms (${rowsPerSec} rows/sec)")
+        println("Seeded $written rows in ${elapsedMs}ms ($rowsPerSec rows/sec)")
         System.out.flush()
         // @EnableScheduling keeps a non-daemon thread alive; exit explicitly for the CLI.
         exitProcess(0)
@@ -85,7 +91,12 @@ class SeedRunner(
         jdbc.update("DELETE FROM audit_event WHERE tenant_id = ?", tenantId)
     }
 
-    private fun loadTenant(fixture: SeedTenant, count: Long, start: Instant, end: Instant) {
+    private fun loadTenant(
+        fixture: SeedTenant,
+        count: Long,
+        start: Instant,
+        end: Instant,
+    ) {
         TenantContext.set(fixture.tenantId)
         val startEpoch = start.epochSecond
         val rangeSeconds = (end.epochSecond - startEpoch).coerceAtLeast(1)
@@ -123,7 +134,11 @@ class SeedRunner(
         }
     }
 
-    private data class SeedTenant(val tenantId: UUID, val slug: String, val accountIds: List<UUID>)
+    private data class SeedTenant(
+        val tenantId: UUID,
+        val slug: String,
+        val accountIds: List<UUID>,
+    )
 
     companion object {
         private const val BATCH_SIZE = 2000

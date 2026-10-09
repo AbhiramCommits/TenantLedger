@@ -26,7 +26,6 @@ class TenantFilter(
     private val tenantRepository: TenantRepository,
     private val objectMapper: ObjectMapper,
 ) : OncePerRequestFilter() {
-
     override fun shouldNotFilter(request: HttpServletRequest): Boolean {
         val path = request.requestURI
         return path.startsWith("/actuator") ||
@@ -67,12 +66,13 @@ class TenantFilter(
     ) {
         response.status = status
         response.contentType = MediaType.APPLICATION_PROBLEM_JSON_VALUE
-        val body = mapOf(
-            "type" to "about:blank",
-            "title" to title,
-            "status" to status,
-            "detail" to detail,
-        )
+        val body =
+            mapOf(
+                "type" to "about:blank",
+                "title" to title,
+                "status" to status,
+                "detail" to detail,
+            )
         objectMapper.writeValue(response.writer, body)
     }
 

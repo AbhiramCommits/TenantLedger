@@ -27,15 +27,19 @@ data class TenantResponse(
 
 @RestController
 @RequestMapping("/api/v1/tenants")
-class TenantAdminController(private val tenantRepository: TenantRepository) {
-
+class TenantAdminController(
+    private val tenantRepository: TenantRepository,
+) {
     @PostMapping
-    fun create(@Valid @RequestBody request: CreateTenantRequest): ResponseEntity<TenantResponse> {
-        val tenant = try {
-            tenantRepository.insert(request.slug, request.name)
-        } catch (ex: DuplicateKeyException) {
-            throw ConflictException("Tenant slug '${request.slug}' already exists")
-        }
+    fun create(
+        @Valid @RequestBody request: CreateTenantRequest,
+    ): ResponseEntity<TenantResponse> {
+        val tenant =
+            try {
+                tenantRepository.insert(request.slug, request.name)
+            } catch (ex: DuplicateKeyException) {
+                throw ConflictException("Tenant slug '${request.slug}' already exists")
+            }
         return ResponseEntity.status(HttpStatus.CREATED).body(tenant.toResponse())
     }
 

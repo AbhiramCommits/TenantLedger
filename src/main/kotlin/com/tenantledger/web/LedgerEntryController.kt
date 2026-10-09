@@ -23,8 +23,9 @@ import java.util.UUID
 
 @RestController
 @RequestMapping("/api/v1/ledger")
-class LedgerEntryController(private val ledgerService: LedgerService) {
-
+class LedgerEntryController(
+    private val ledgerService: LedgerService,
+) {
     @PostMapping("/entries")
     fun create(
         @RequestHeader("Idempotency-Key") idempotencyKey: String,
@@ -44,7 +45,8 @@ class LedgerEntryController(private val ledgerService: LedgerService) {
     ): ResponseEntity<String> {
         val uuid = parseUuid(id)
         val outcome = ledgerService.update(uuid, request)
-        return ResponseEntity.ok()
+        return ResponseEntity
+            .ok()
             .contentType(MediaType.APPLICATION_JSON)
             .body(outcome.body)
     }
@@ -56,13 +58,14 @@ class LedgerEntryController(private val ledgerService: LedgerService) {
         @RequestParam(required = false) to: String?,
         @RequestParam(required = false) cursor: String?,
         @RequestParam(defaultValue = "50") limit: Int,
-    ): EntryPage = ledgerService.page(
-        accountCode = accountCode,
-        from = from?.let { parseInstant(it) },
-        to = to?.let { parseInstant(it) },
-        cursor = cursor,
-        limit = limit,
-    )
+    ): EntryPage =
+        ledgerService.page(
+            accountCode = accountCode,
+            from = from?.let { parseInstant(it) },
+            to = to?.let { parseInstant(it) },
+            cursor = cursor,
+            limit = limit,
+        )
 
     private fun ingestResponse(outcome: IngestOutcome): ResponseEntity<String> {
         val builder = if (outcome.created) ResponseEntity.status(HttpStatus.CREATED) else ResponseEntity.ok()

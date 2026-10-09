@@ -17,11 +17,14 @@ import java.time.Instant
 import java.util.UUID
 
 class ReconciliationTest : PostgresIntegrationTest() {
-
     @Autowired lateinit var tenantRepository: TenantRepository
+
     @Autowired lateinit var accountRepository: LedgerAccountRepository
+
     @Autowired lateinit var entryRepository: LedgerEntryRepository
+
     @Autowired lateinit var reconciliationService: ReconciliationService
+
     @Autowired lateinit var jdbc: JdbcTemplate
 
     private val from: Instant = Instant.parse("2027-01-01T00:00:00Z")
@@ -69,21 +72,23 @@ class ReconciliationTest : PostgresIntegrationTest() {
         assertEquals(1, stats.chunksProcessed)
         assertTrue(stats.discrepancies.isEmpty())
 
-        val day1 = jdbc.queryForMap(
-            "SELECT * FROM daily_balance WHERE tenant_id = ? AND account_id = ? AND day = DATE '2027-01-01'",
-            tenant.id,
-            cash.id,
-        )
+        val day1 =
+            jdbc.queryForMap(
+                "SELECT * FROM daily_balance WHERE tenant_id = ? AND account_id = ? AND day = DATE '2027-01-01'",
+                tenant.id,
+                cash.id,
+            )
         assertEquals(1000L, (day1["debit_total_minor"] as Number).toLong())
         assertEquals(300L, (day1["credit_total_minor"] as Number).toLong())
         assertEquals(700L, (day1["net_minor"] as Number).toLong())
         assertEquals(2L, (day1["entry_count"] as Number).toLong())
 
-        val day2 = jdbc.queryForMap(
-            "SELECT * FROM daily_balance WHERE tenant_id = ? AND account_id = ? AND day = DATE '2027-01-02'",
-            tenant.id,
-            cash.id,
-        )
+        val day2 =
+            jdbc.queryForMap(
+                "SELECT * FROM daily_balance WHERE tenant_id = ? AND account_id = ? AND day = DATE '2027-01-02'",
+                tenant.id,
+                cash.id,
+            )
         assertEquals(500L, (day2["net_minor"] as Number).toLong())
         assertEquals(1L, (day2["entry_count"] as Number).toLong())
     }
@@ -103,11 +108,14 @@ class ReconciliationTest : PostgresIntegrationTest() {
 
         assertEquals(first, second)
         assertEquals(1, second.size)
-        assertEquals(1, jdbc.queryForObject(
-            "SELECT count(*) FROM daily_balance WHERE tenant_id = ?",
-            Int::class.java,
-            tenant.id,
-        ))
+        assertEquals(
+            1,
+            jdbc.queryForObject(
+                "SELECT count(*) FROM daily_balance WHERE tenant_id = ?",
+                Int::class.java,
+                tenant.id,
+            ),
+        )
     }
 
     private fun dailyBalanceRows(tenantId: UUID): List<Map<String, Any>> =

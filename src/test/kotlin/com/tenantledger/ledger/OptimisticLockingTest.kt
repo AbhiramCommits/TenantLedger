@@ -19,9 +19,10 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 class OptimisticLockingTest : PostgresIntegrationTest() {
-
     @Autowired lateinit var tenantRepository: TenantRepository
+
     @Autowired lateinit var accountRepository: LedgerAccountRepository
+
     @Autowired lateinit var ledgerService: LedgerService
 
     @AfterEach
@@ -35,34 +36,42 @@ class OptimisticLockingTest : PostgresIntegrationTest() {
         val tenant = tenantRepository.insert("ol-${UUID.randomUUID()}", "Optimistic Tenant")
         TenantContext.set(tenant.id)
         accountRepository.insert(tenant.id, "CASH", "USD")
-        val created = ledgerService.createSingle(
-            "ol-create",
-            CreateEntryRequest("CASH", Instant.parse("2026-06-01T00:00:00Z"), 1000, "DEBIT", "ol-ref"),
-        )
-        val entryId = UUID.fromString(com.fasterxml.jackson.databind.ObjectMapper().readTree(created.body)["id"].asText())
+        val created =
+            ledgerService.createSingle(
+                "ol-create",
+                CreateEntryRequest("CASH", Instant.parse("2026-06-01T00:00:00Z"), 1000, "DEBIT", "ol-ref"),
+            )
+        val entryId =
+            UUID.fromString(
+                com.fasterxml.jackson.databind
+                    .ObjectMapper()
+                    .readTree(created.body)["id"]
+                    .asText(),
+            )
 
         val startGate = CountDownLatch(1)
         val executor = Executors.newFixedThreadPool(2)
         try {
-            val tasks = listOf(1111L, 2222L).map { newAmount ->
-                Callable {
-                    TenantContext.set(tenant.id)
-                    ActorContext.set("concurrent")
-                    try {
-                        startGate.await(5, TimeUnit.SECONDS)
-                        ledgerService.update(
-                            entryId,
-                            UpdateEntryRequest(newAmount, "DEBIT", "ol-ref", version = 0),
-                        )
-                        "OK"
-                    } catch (ex: ConflictException) {
-                        "CONFLICT"
-                    } finally {
-                        TenantContext.clear()
-                        ActorContext.clear()
+            val tasks =
+                listOf(1111L, 2222L).map { newAmount ->
+                    Callable {
+                        TenantContext.set(tenant.id)
+                        ActorContext.set("concurrent")
+                        try {
+                            startGate.await(5, TimeUnit.SECONDS)
+                            ledgerService.update(
+                                entryId,
+                                UpdateEntryRequest(newAmount, "DEBIT", "ol-ref", version = 0),
+                            )
+                            "OK"
+                        } catch (ex: ConflictException) {
+                            "CONFLICT"
+                        } finally {
+                            TenantContext.clear()
+                            ActorContext.clear()
+                        }
                     }
                 }
-            }
             val futures = tasks.map { executor.submit(it) }
             startGate.countDown()
             val outcomes = futures.map { it.get(30, TimeUnit.SECONDS) }

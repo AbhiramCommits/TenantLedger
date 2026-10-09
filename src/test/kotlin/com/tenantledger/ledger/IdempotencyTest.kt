@@ -28,11 +28,14 @@ import java.util.UUID
 
 @AutoConfigureMockMvc
 class IdempotencyTest : PostgresIntegrationTest() {
-
     @Autowired lateinit var tenantRepository: TenantRepository
+
     @Autowired lateinit var accountRepository: LedgerAccountRepository
+
     @Autowired lateinit var ledgerService: LedgerService
+
     @Autowired lateinit var jdbc: JdbcTemplate
+
     @Autowired lateinit var mockMvc: MockMvc
 
     @AfterEach
@@ -62,18 +65,20 @@ class IdempotencyTest : PostgresIntegrationTest() {
         assertFalse(second.created)
         assertEquals(first.body, second.body)
 
-        val entries = jdbc.queryForObject(
-            "SELECT count(*) FROM ledger_entry WHERE tenant_id = ? AND external_ref = 'ref-1'",
-            Long::class.java,
-            tenant.id,
-        )
+        val entries =
+            jdbc.queryForObject(
+                "SELECT count(*) FROM ledger_entry WHERE tenant_id = ? AND external_ref = 'ref-1'",
+                Long::class.java,
+                tenant.id,
+            )
         assertEquals(1L, entries)
 
-        val idempotencyRows = jdbc.queryForObject(
-            "SELECT count(*) FROM idempotency_key WHERE tenant_id = ? AND key = 'key-1'",
-            Long::class.java,
-            tenant.id,
-        )
+        val idempotencyRows =
+            jdbc.queryForObject(
+                "SELECT count(*) FROM idempotency_key WHERE tenant_id = ? AND key = 'key-1'",
+                Long::class.java,
+                tenant.id,
+            )
         assertEquals(1L, idempotencyRows)
     }
 
@@ -84,9 +89,10 @@ class IdempotencyTest : PostgresIntegrationTest() {
         ledgerService.createSingle("key-2", original)
 
         val different = CreateEntryRequest("CASH", Instant.parse("2026-05-01T10:00:00Z"), 9999, "DEBIT", "ref-2")
-        val conflict = assertThrows(ConflictException::class.java) {
-            ledgerService.createSingle("key-2", different)
-        }
+        val conflict =
+            assertThrows(ConflictException::class.java) {
+                ledgerService.createSingle("key-2", different)
+            }
         assertTrue(conflict.message.contains("different request"))
     }
 
@@ -95,35 +101,38 @@ class IdempotencyTest : PostgresIntegrationTest() {
         val (tenant, _) = fixture()
         TenantContext.clear()
 
-        val payload = """
+        val payload =
+            """
             {"accountCode":"CASH","occurredAt":"2026-05-02T00:00:00Z",
              "amountMinor":250,"direction":"CREDIT","externalRef":"http-1"}
-        """.trimIndent()
+            """.trimIndent()
 
-        mockMvc.perform(
-            post("/api/v1/ledger/entries")
-                .header(TenantFilter.HEADER, tenant.slug)
-                .header("Idempotency-Key", "http-key")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(payload),
-        ).andExpect(status().isCreated)
+        mockMvc
+            .perform(
+                post("/api/v1/ledger/entries")
+                    .header(TenantFilter.HEADER, tenant.slug)
+                    .header("Idempotency-Key", "http-key")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(payload),
+            ).andExpect(status().isCreated)
 
-        mockMvc.perform(
-            post("/api/v1/ledger/entries")
-                .header(TenantFilter.HEADER, tenant.slug)
-                .header("Idempotency-Key", "http-key")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(payload),
-        )
-            .andExpect(status().isOk)
+        mockMvc
+            .perform(
+                post("/api/v1/ledger/entries")
+                    .header(TenantFilter.HEADER, tenant.slug)
+                    .header("Idempotency-Key", "http-key")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(payload),
+            ).andExpect(status().isOk)
             .andExpect(header().string("Idempotency-Replayed", "true"))
 
         TenantContext.set(tenant.id)
-        val rows = jdbc.queryForObject(
-            "SELECT count(*) FROM ledger_entry WHERE tenant_id = ? AND external_ref = 'http-1'",
-            Long::class.java,
-            tenant.id,
-        )
+        val rows =
+            jdbc.queryForObject(
+                "SELECT count(*) FROM ledger_entry WHERE tenant_id = ? AND external_ref = 'http-1'",
+                Long::class.java,
+                tenant.id,
+            )
         assertEquals(1L, rows)
     }
 }

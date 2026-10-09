@@ -10,8 +10,10 @@ import javax.sql.DataSource
  */
 @Component
 class TenantDataSourceWrapper : BeanPostProcessor {
-
-    override fun postProcessAfterInitialization(bean: Any, beanName: String): Any {
+    override fun postProcessAfterInitialization(
+        bean: Any,
+        beanName: String,
+    ): Any {
         if (beanName == "dataSource" && bean is DataSource && bean !is TenantAwareDataSource) {
             return TenantAwareDataSource(bean)
         }

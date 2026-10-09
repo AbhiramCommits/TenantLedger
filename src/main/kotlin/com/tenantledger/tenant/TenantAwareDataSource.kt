@@ -15,12 +15,15 @@ import javax.sql.DataSource
  * connection is scoped to the tenant in [TenantContext], or to the all-zero
  * sentinel (which matches no rows) when no tenant is set.
  */
-class TenantAwareDataSource(delegate: DataSource) : DelegatingDataSource(delegate) {
-
+class TenantAwareDataSource(
+    delegate: DataSource,
+) : DelegatingDataSource(delegate) {
     override fun getConnection(): Connection = super.getConnection().also(::applyTenant)
 
-    override fun getConnection(username: String, password: String): Connection =
-        super.getConnection(username, password).also(::applyTenant)
+    override fun getConnection(
+        username: String,
+        password: String,
+    ): Connection = super.getConnection(username, password).also(::applyTenant)
 
     private fun applyTenant(connection: Connection) {
         val tenant = TenantContext.get()?.toString() ?: TenantContext.NONE.toString()

@@ -96,17 +96,18 @@ data class IngestOutcome(
     val created: Boolean,
 )
 
-fun LedgerEntry.toResponse(accountCode: String): LedgerEntryResponse = LedgerEntryResponse(
-    id = id.toString(),
-    accountId = accountId.toString(),
-    accountCode = accountCode,
-    occurredAt = occurredAt.toString(),
-    amountMinor = amountMinor,
-    direction = direction,
-    externalRef = externalRef,
-    version = version,
-    createdAt = createdAt.toString(),
-)
+fun LedgerEntry.toResponse(accountCode: String): LedgerEntryResponse =
+    LedgerEntryResponse(
+        id = id.toString(),
+        accountId = accountId.toString(),
+        accountCode = accountCode,
+        occurredAt = occurredAt.toString(),
+        amountMinor = amountMinor,
+        direction = direction,
+        externalRef = externalRef,
+        version = version,
+        createdAt = createdAt.toString(),
+    )
 
 /**
  * Canonical, deterministic representation of a request used for idempotency
@@ -114,22 +115,23 @@ fun LedgerEntry.toResponse(accountCode: String): LedgerEntryResponse = LedgerEnt
  * to the same value regardless of JSON key order.
  */
 object RequestHashing {
+    fun single(request: CreateEntryRequest): String =
+        sha256(
+            canonical(request.accountCode, request.occurredAt, request.amountMinor, request.direction, request.externalRef),
+        )
 
-    fun single(request: CreateEntryRequest): String = sha256(
-        canonical(request.accountCode, request.occurredAt, request.amountMinor, request.direction, request.externalRef),
-    )
-
-    fun batch(entries: List<BatchEntry>): String = sha256(
-        entries.joinToString(separator = "\n") { entry ->
-            canonical(
-                entry.accountCode ?: "",
-                entry.occurredAt,
-                entry.amountMinor,
-                entry.direction ?: "",
-                entry.externalRef,
-            )
-        },
-    )
+    fun batch(entries: List<BatchEntry>): String =
+        sha256(
+            entries.joinToString(separator = "\n") { entry ->
+                canonical(
+                    entry.accountCode ?: "",
+                    entry.occurredAt,
+                    entry.amountMinor,
+                    entry.direction ?: "",
+                    entry.externalRef,
+                )
+            },
+        )
 
     private fun canonical(
         accountCode: String,
@@ -137,13 +139,14 @@ object RequestHashing {
         amountMinor: Long?,
         direction: String,
         externalRef: String?,
-    ): String = listOf(
-        accountCode,
-        occurredAt?.toString() ?: "",
-        amountMinor?.toString() ?: "",
-        direction.uppercase(),
-        externalRef ?: "",
-    ).joinToString("|")
+    ): String =
+        listOf(
+            accountCode,
+            occurredAt?.toString() ?: "",
+            amountMinor?.toString() ?: "",
+            direction.uppercase(),
+            externalRef ?: "",
+        ).joinToString("|")
 
     private fun sha256(value: String): String {
         val digest = MessageDigest.getInstance("SHA-256").digest(value.toByteArray(Charsets.UTF_8))

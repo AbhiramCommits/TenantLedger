@@ -15,11 +15,14 @@ import java.time.Instant
 import java.util.UUID
 
 class AuditTrailTest : PostgresIntegrationTest() {
-
     @Autowired lateinit var tenantRepository: TenantRepository
+
     @Autowired lateinit var accountRepository: LedgerAccountRepository
+
     @Autowired lateinit var ledgerService: LedgerService
+
     @Autowired lateinit var auditRepository: AuditRepository
+
     @Autowired lateinit var objectMapper: ObjectMapper
 
     @AfterEach
@@ -35,10 +38,11 @@ class AuditTrailTest : PostgresIntegrationTest() {
         ActorContext.set("tester")
         accountRepository.insert(tenant.id, "CASH", "USD")
 
-        val created = ledgerService.createSingle(
-            "audit-create",
-            CreateEntryRequest("CASH", Instant.parse("2026-07-01T00:00:00Z"), 5000, "DEBIT", "audit-ref"),
-        )
+        val created =
+            ledgerService.createSingle(
+                "audit-create",
+                CreateEntryRequest("CASH", Instant.parse("2026-07-01T00:00:00Z"), 5000, "DEBIT", "audit-ref"),
+            )
         val entryId = UUID.fromString(objectMapper.readTree(created.body)["id"].asText())
 
         ledgerService.update(

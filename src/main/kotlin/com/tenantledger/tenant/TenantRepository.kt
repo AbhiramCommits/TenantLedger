@@ -15,28 +15,32 @@ data class Tenant(
 )
 
 @Repository
-class TenantRepository(private val jdbc: JdbcTemplate) {
-
-    private val mapper = RowMapper { rs, _ ->
-        Tenant(
-            id = rs.getObject("id", UUID::class.java),
-            slug = rs.getString("slug"),
-            name = rs.getString("name"),
-            createdAt = rs.getTimestamp("created_at").toInstant(),
-        )
-    }
+class TenantRepository(
+    private val jdbc: JdbcTemplate,
+) {
+    private val mapper =
+        RowMapper { rs, _ ->
+            Tenant(
+                id = rs.getObject("id", UUID::class.java),
+                slug = rs.getString("slug"),
+                name = rs.getString("name"),
+                createdAt = rs.getTimestamp("created_at").toInstant(),
+            )
+        }
 
     fun findIdBySlug(slug: String): UUID? =
-        jdbc.query("SELECT id FROM tenant WHERE slug = ?", { rs, _ -> rs.getObject("id", UUID::class.java) }, slug)
+        jdbc
+            .query("SELECT id FROM tenant WHERE slug = ?", { rs, _ -> rs.getObject("id", UUID::class.java) }, slug)
             .firstOrNull()
 
-    fun findBySlug(slug: String): Tenant? =
-        jdbc.query("SELECT * FROM tenant WHERE slug = ?", mapper, slug).firstOrNull()
+    fun findBySlug(slug: String): Tenant? = jdbc.query("SELECT * FROM tenant WHERE slug = ?", mapper, slug).firstOrNull()
 
-    fun findAll(): List<Tenant> =
-        jdbc.query("SELECT * FROM tenant ORDER BY created_at", mapper)
+    fun findAll(): List<Tenant> = jdbc.query("SELECT * FROM tenant ORDER BY created_at", mapper)
 
-    fun insert(slug: String, name: String): Tenant {
+    fun insert(
+        slug: String,
+        name: String,
+    ): Tenant {
         val id = UUID.randomUUID()
         val createdAt = Instant.now()
         jdbc.update(

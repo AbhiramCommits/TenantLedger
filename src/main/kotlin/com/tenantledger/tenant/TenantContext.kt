@@ -7,7 +7,6 @@ import java.util.UUID
  * sourced from the resolved X-Tenant-Slug header and never from a request body.
  */
 object TenantContext {
-
     /** Sentinel used to guarantee the RLS GUC is always a well-formed uuid. */
     val NONE: UUID = UUID.fromString("00000000-0000-0000-0000-000000000000")
 

@@ -18,7 +18,6 @@ import java.util.UUID
 
 @AutoConfigureMockMvc
 class IsolationTest : PostgresIntegrationTest() {
-
     @Autowired
     lateinit var tenantRepository: TenantRepository
 
@@ -86,14 +85,16 @@ class IsolationTest : PostgresIntegrationTest() {
 
     @Test
     fun `missing tenant header is rejected with 400`() {
-        mockMvc.perform(get("/api/v1/accounts"))
+        mockMvc
+            .perform(get("/api/v1/accounts"))
             .andExpect(status().isBadRequest)
             .andExpect(jsonPath("$.title").value("Missing tenant header"))
     }
 
     @Test
     fun `unknown tenant slug is rejected with 404`() {
-        mockMvc.perform(get("/api/v1/accounts").header(TenantFilter.HEADER, "does-not-exist"))
+        mockMvc
+            .perform(get("/api/v1/accounts").header(TenantFilter.HEADER, "does-not-exist"))
             .andExpect(status().isNotFound)
             .andExpect(jsonPath("$.title").value("Unknown tenant"))
     }
@@ -105,12 +106,12 @@ class IsolationTest : PostgresIntegrationTest() {
         accountRepository.insert(tenant.id, "REV", "USD")
         TenantContext.clear()
 
-        mockMvc.perform(
-            get("/api/v1/accounts")
-                .header(TenantFilter.HEADER, tenant.slug)
-                .contentType(MediaType.APPLICATION_JSON),
-        )
-            .andExpect(status().isOk)
+        mockMvc
+            .perform(
+                get("/api/v1/accounts")
+                    .header(TenantFilter.HEADER, tenant.slug)
+                    .contentType(MediaType.APPLICATION_JSON),
+            ).andExpect(status().isOk)
             .andExpect(jsonPath("$[0].code").value("REV"))
     }
 }

@@ -22,20 +22,25 @@ class ReconcileCli(
     private val tenantRepository: TenantRepository,
     private val reconciliationService: ReconciliationService,
 ) : ApplicationRunner {
-
     override fun run(args: ApplicationArguments) {
         val months = args.getOptionValues("months")?.firstOrNull()?.toInt() ?: 12
-        val defaultFrom = LocalDate.now(ZoneOffset.UTC).withDayOfMonth(1).atStartOfDay(ZoneOffset.UTC).toInstant()
+        val defaultFrom =
+            LocalDate
+                .now(ZoneOffset.UTC)
+                .withDayOfMonth(1)
+                .atStartOfDay(ZoneOffset.UTC)
+                .toInstant()
         val defaultTo = defaultFrom.atZone(ZoneOffset.UTC).plusMonths(months.toLong()).toInstant()
         val from = args.getOptionValues("from")?.firstOrNull()?.let(Instant::parse) ?: defaultFrom
         val to = args.getOptionValues("to")?.firstOrNull()?.let(Instant::parse) ?: defaultTo
 
         val slug = args.getOptionValues("tenant")?.firstOrNull()
-        val tenants = if (slug != null) {
-            listOfNotNull(tenantRepository.findBySlug(slug))
-        } else {
-            tenantRepository.findAll()
-        }
+        val tenants =
+            if (slug != null) {
+                listOfNotNull(tenantRepository.findBySlug(slug))
+            } else {
+                tenantRepository.findAll()
+            }
         if (tenants.isEmpty()) {
             println("No tenants found to reconcile")
             return

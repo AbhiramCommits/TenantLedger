@@ -10,9 +10,14 @@ import java.time.LocalDate
 import java.util.UUID
 
 @Repository
-class ReconciliationRepository(private val jdbc: JdbcTemplate) {
-
-    fun countEntries(tenantId: UUID, from: Instant, to: Instant): Long =
+class ReconciliationRepository(
+    private val jdbc: JdbcTemplate,
+) {
+    fun countEntries(
+        tenantId: UUID,
+        from: Instant,
+        to: Instant,
+    ): Long =
         jdbc.queryForObject(
             "SELECT count(*) FROM ledger_entry WHERE tenant_id = ? AND occurred_at >= ? AND occurred_at < ?",
             Long::class.java,
@@ -26,7 +31,11 @@ class ReconciliationRepository(private val jdbc: JdbcTemplate) {
      * and upserts into daily_balance so re-runs are idempotent. Bounded result set
      * per chunk keeps memory flat.
      */
-    fun upsertRange(tenantId: UUID, from: Instant, to: Instant): Int =
+    fun upsertRange(
+        tenantId: UUID,
+        from: Instant,
+        to: Instant,
+    ): Int =
         jdbc.update(
             """
             INSERT INTO daily_balance
@@ -57,7 +66,11 @@ class ReconciliationRepository(private val jdbc: JdbcTemplate) {
             Timestamp.from(to),
         )
 
-    fun countDailyBalance(tenantId: UUID, from: Instant, to: Instant): Long =
+    fun countDailyBalance(
+        tenantId: UUID,
+        from: Instant,
+        to: Instant,
+    ): Long =
         jdbc.queryForObject(
             "SELECT count(*) FROM daily_balance WHERE tenant_id = ? AND day >= ? AND day < ?",
             Long::class.java,
@@ -71,20 +84,25 @@ class ReconciliationRepository(private val jdbc: JdbcTemplate) {
      * a control total recomputed directly from ledger_entry. A FULL OUTER JOIN
      * catches accounts present on only one side.
      */
-    fun findDiscrepancies(tenantId: UUID, from: Instant, to: Instant): List<Discrepancy> {
+    fun findDiscrepancies(
+        tenantId: UUID,
+        from: Instant,
+        to: Instant,
+    ): List<Discrepancy> {
         val fromDate = Date.valueOf(LocalDate.ofInstant(from, java.time.ZoneOffset.UTC))
         val toDate = Date.valueOf(LocalDate.ofInstant(to, java.time.ZoneOffset.UTC))
-        val mapper = RowMapper { rs, _ ->
-            val rollup = rs.getLong("rollup_net")
-            val control = rs.getLong("control_net")
-            Discrepancy(
-                accountId = rs.getObject("account_id", UUID::class.java),
-                accountCode = rs.getString("account_code"),
-                rollupNetMinor = rollup,
-                controlNetMinor = control,
-                differenceMinor = rollup - control,
-            )
-        }
+        val mapper =
+            RowMapper { rs, _ ->
+                val rollup = rs.getLong("rollup_net")
+                val control = rs.getLong("control_net")
+                Discrepancy(
+                    accountId = rs.getObject("account_id", UUID::class.java),
+                    accountCode = rs.getString("account_code"),
+                    rollupNetMinor = rollup,
+                    controlNetMinor = control,
+                    differenceMinor = rollup - control,
+                )
+            }
         return jdbc.query(
             """
             WITH rollup AS (

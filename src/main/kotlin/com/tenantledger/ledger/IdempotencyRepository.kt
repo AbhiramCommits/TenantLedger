@@ -10,17 +10,27 @@ data class IdempotencyRecord(
 )
 
 @Repository
-class IdempotencyRepository(private val jdbc: JdbcTemplate) {
+class IdempotencyRepository(
+    private val jdbc: JdbcTemplate,
+) {
+    fun find(
+        tenantId: UUID,
+        key: String,
+    ): IdempotencyRecord? =
+        jdbc
+            .query(
+                "SELECT request_hash, response_body FROM idempotency_key WHERE tenant_id = ? AND key = ?",
+                { rs, _ -> IdempotencyRecord(rs.getString("request_hash"), rs.getString("response_body")) },
+                tenantId,
+                key,
+            ).firstOrNull()
 
-    fun find(tenantId: UUID, key: String): IdempotencyRecord? =
-        jdbc.query(
-            "SELECT request_hash, response_body FROM idempotency_key WHERE tenant_id = ? AND key = ?",
-            { rs, _ -> IdempotencyRecord(rs.getString("request_hash"), rs.getString("response_body")) },
-            tenantId,
-            key,
-        ).firstOrNull()
-
-    fun insert(tenantId: UUID, key: String, requestHash: String, responseBody: String): String =
+    fun insert(
+        tenantId: UUID,
+        key: String,
+        requestHash: String,
+        responseBody: String,
+    ): String =
         jdbc.queryForObject(
             """
             INSERT INTO idempotency_key (tenant_id, key, request_hash, response_body)

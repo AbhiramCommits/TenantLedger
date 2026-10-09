@@ -7,14 +7,19 @@ import java.time.ZoneOffset
 import java.util.UUID
 
 @Service
-class ReconciliationService(private val repository: ReconciliationRepository) {
-
+class ReconciliationService(
+    private val repository: ReconciliationRepository,
+) {
     /**
      * Rolls ledger_entry up into daily_balance for [from, to), chunked by
      * calendar month (chunks align with partition boundaries so each chunk reads
      * a single partition). Re-runs upsert, so the job is restartable.
      */
-    fun reconcile(tenantId: UUID, from: Instant, to: Instant): ReconcileStats {
+    fun reconcile(
+        tenantId: UUID,
+        from: Instant,
+        to: Instant,
+    ): ReconcileStats {
         require(from < to) { "range_from must be before range_to" }
         val started = System.nanoTime()
 

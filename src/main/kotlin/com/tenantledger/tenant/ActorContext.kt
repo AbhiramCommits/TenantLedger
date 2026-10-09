@@ -5,7 +5,6 @@ package com.tenantledger.tenant
  * optional X-Actor header. Used to populate the append-only audit trail.
  */
 object ActorContext {
-
     private val holder = ThreadLocal<String>()
 
     fun set(actor: String?) {

@@ -15,19 +15,25 @@ data class LedgerAccount(
 )
 
 @Repository
-class LedgerAccountRepository(private val jdbc: JdbcTemplate) {
+class LedgerAccountRepository(
+    private val jdbc: JdbcTemplate,
+) {
+    private val mapper =
+        RowMapper { rs, _ ->
+            LedgerAccount(
+                id = rs.getObject("id", UUID::class.java),
+                tenantId = rs.getObject("tenant_id", UUID::class.java),
+                code = rs.getString("code"),
+                currency = rs.getString("currency"),
+                createdAt = rs.getTimestamp("created_at").toInstant(),
+            )
+        }
 
-    private val mapper = RowMapper { rs, _ ->
-        LedgerAccount(
-            id = rs.getObject("id", UUID::class.java),
-            tenantId = rs.getObject("tenant_id", UUID::class.java),
-            code = rs.getString("code"),
-            currency = rs.getString("currency"),
-            createdAt = rs.getTimestamp("created_at").toInstant(),
-        )
-    }
-
-    fun insert(tenantId: UUID, code: String, currency: String): LedgerAccount {
+    fun insert(
+        tenantId: UUID,
+        code: String,
+        currency: String,
+    ): LedgerAccount {
         val id = UUID.randomUUID()
         val createdAt = Instant.now()
         jdbc.update(
@@ -42,13 +48,17 @@ class LedgerAccountRepository(private val jdbc: JdbcTemplate) {
     }
 
     /** Layer-1 predicate: tenant id is always taken from TenantContext, never the caller. */
-    fun findByIdAndTenant(tenantId: UUID, id: UUID): LedgerAccount? =
-        jdbc.query(
-            "SELECT * FROM ledger_account WHERE tenant_id = ? AND id = ?",
-            mapper,
-            tenantId,
-            id,
-        ).firstOrNull()
+    fun findByIdAndTenant(
+        tenantId: UUID,
+        id: UUID,
+    ): LedgerAccount? =
+        jdbc
+            .query(
+                "SELECT * FROM ledger_account WHERE tenant_id = ? AND id = ?",
+                mapper,
+                tenantId,
+                id,
+            ).firstOrNull()
 
     fun findAllByTenant(tenantId: UUID): List<LedgerAccount> =
         jdbc.query(
@@ -57,11 +67,15 @@ class LedgerAccountRepository(private val jdbc: JdbcTemplate) {
             tenantId,
         )
 
-    fun findByTenantAndCode(tenantId: UUID, code: String): LedgerAccount? =
-        jdbc.query(
-            "SELECT * FROM ledger_account WHERE tenant_id = ? AND code = ?",
-            mapper,
-            tenantId,
-            code,
-        ).firstOrNull()
+    fun findByTenantAndCode(
+        tenantId: UUID,
+        code: String,
+    ): LedgerAccount? =
+        jdbc
+            .query(
+                "SELECT * FROM ledger_account WHERE tenant_id = ? AND code = ?",
+                mapper,
+                tenantId,
+                code,
+            ).firstOrNull()
 }

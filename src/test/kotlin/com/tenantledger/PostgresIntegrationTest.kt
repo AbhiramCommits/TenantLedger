@@ -13,15 +13,15 @@ import org.testcontainers.containers.PostgreSQLContainer
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 abstract class PostgresIntegrationTest {
-
     companion object {
         @JvmStatic
         @Suppress("DEPRECATION")
-        val postgres: PostgreSQLContainer<*> = PostgreSQLContainer("postgres:16")
-            .withDatabaseName("tenantledger")
-            .withUsername("tl")
-            .withPassword("tl")
-            .apply { start() }
+        val postgres: PostgreSQLContainer<*> =
+            PostgreSQLContainer("postgres:16")
+                .withDatabaseName("tenantledger")
+                .withUsername("tl")
+                .withPassword("tl")
+                .apply { start() }
 
         @JvmStatic
         @DynamicPropertySource

@@ -21,7 +21,6 @@ class ReconciliationScheduler(
     private val runService: ReconciliationRunService,
     @Value("\${tenantledger.reconciliation.scheduled-enabled:false}") private val enabled: Boolean,
 ) {
-
     @Scheduled(cron = "\${tenantledger.reconciliation.cron:0 0 2 * * *}")
     fun nightly() {
         if (!enabled) return
@@ -37,6 +36,5 @@ class ReconciliationScheduler(
         }
     }
 
-    fun reconcileWindow(to: Instant): Pair<Instant, Instant> =
-        to.minus(1, ChronoUnit.DAYS) to to
+    fun reconcileWindow(to: Instant): Pair<Instant, Instant> = to.minus(1, ChronoUnit.DAYS) to to
 }

@@ -27,7 +27,6 @@ class AuditController(
     private val auditRepository: AuditRepository,
     private val objectMapper: ObjectMapper,
 ) {
-
     @GetMapping
     fun list(
         @RequestParam(required = false) entityId: String?,
@@ -35,22 +34,24 @@ class AuditController(
     ): List<AuditEventResponse> {
         val tenantId = TenantContext.require()
         val safeLimit = limit.coerceIn(1, 500)
-        val events = if (entityId != null) {
-            auditRepository.findByEntity(tenantId, entityId, safeLimit)
-        } else {
-            auditRepository.findAll(tenantId, safeLimit)
-        }
+        val events =
+            if (entityId != null) {
+                auditRepository.findByEntity(tenantId, entityId, safeLimit)
+            } else {
+                auditRepository.findAll(tenantId, safeLimit)
+            }
         return events.map { it.toResponse() }
     }
 
-    private fun AuditEvent.toResponse() = AuditEventResponse(
-        id = id,
-        actor = actor,
-        action = action,
-        entityType = entityType,
-        entityId = entityId,
-        before = beforeJson?.let { objectMapper.readTree(it) },
-        after = afterJson?.let { objectMapper.readTree(it) },
-        at = at.toString(),
-    )
+    private fun AuditEvent.toResponse() =
+        AuditEventResponse(
+            id = id,
+            actor = actor,
+            action = action,
+            entityType = entityType,
+            entityId = entityId,
+            before = beforeJson?.let { objectMapper.readTree(it) },
+            after = afterJson?.let { objectMapper.readTree(it) },
+            at = at.toString(),
+        )
 }

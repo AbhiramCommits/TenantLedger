@@ -30,30 +30,37 @@ data class AccountResponse(
 
 @RestController
 @RequestMapping("/api/v1/accounts")
-class LedgerAccountController(private val accountRepository: LedgerAccountRepository) {
-
+class LedgerAccountController(
+    private val accountRepository: LedgerAccountRepository,
+) {
     @PostMapping
-    fun create(@Valid @RequestBody request: CreateAccountRequest): ResponseEntity<AccountResponse> {
+    fun create(
+        @Valid @RequestBody request: CreateAccountRequest,
+    ): ResponseEntity<AccountResponse> {
         val tenantId = TenantContext.require()
-        val account = try {
-            accountRepository.insert(tenantId, request.code, request.currency.uppercase())
-        } catch (ex: DuplicateKeyException) {
-            throw ConflictException("Account code '${request.code}' already exists for this tenant")
-        }
+        val account =
+            try {
+                accountRepository.insert(tenantId, request.code, request.currency.uppercase())
+            } catch (ex: DuplicateKeyException) {
+                throw ConflictException("Account code '${request.code}' already exists for this tenant")
+            }
         return ResponseEntity.status(HttpStatus.CREATED).body(account.toResponse())
     }
 
     @GetMapping
-    fun list(): List<AccountResponse> =
-        accountRepository.findAllByTenant(TenantContext.require()).map { it.toResponse() }
+    fun list(): List<AccountResponse> = accountRepository.findAllByTenant(TenantContext.require()).map { it.toResponse() }
 
     @GetMapping("/{id}")
-    fun get(@PathVariable id: String): AccountResponse {
+    fun get(
+        @PathVariable id: String,
+    ): AccountResponse {
         val tenantId = TenantContext.require()
-        val uuid = runCatching { java.util.UUID.fromString(id) }.getOrNull()
-            ?: throw NotFoundException("Account $id not found")
-        val account = accountRepository.findByIdAndTenant(tenantId, uuid)
-            ?: throw NotFoundException("Account $id not found")
+        val uuid =
+            runCatching { java.util.UUID.fromString(id) }.getOrNull()
+                ?: throw NotFoundException("Account $id not found")
+        val account =
+            accountRepository.findByIdAndTenant(tenantId, uuid)
+                ?: throw NotFoundException("Account $id not found")
         return account.toResponse()
     }
 
