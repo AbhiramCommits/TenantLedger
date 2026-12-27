@@ -15,7 +15,7 @@
 
  :: Spring Boot ::                (v3.3.5)
 
-2026-10-09T14:55:44.974-07:00  INFO 4667 --- [tenantledger] [           main] c.t.TenantLedgerApplicationKt            : Starting TenantLedgerApplicationKt using Java 21.0.9 with PID 4667 (/Users/abhiramkasireddi/TenantLedger/build/classes/kotlin/main started by abhiramkasireddi in /Users/abhiramkasireddi/TenantLedger)
+2026-10-09T14:55:44.974-07:00  INFO 4667 --- [tenantledger] [           main] c.t.TenantLedgerApplicationKt            : Starting TenantLedgerApplicationKt using Java 21.0.9 with PID 4667 (build/classes/kotlin/main started by abhiramkasireddi in .)
 2026-10-09T14:55:44.975-07:00  INFO 4667 --- [tenantledger] [           main] c.t.TenantLedgerApplicationKt            : The following 1 profile is active: "seed"
 2026-10-09T14:55:45.535-07:00  INFO 4667 --- [tenantledger] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/tenantledger (PostgreSQL 16.15)
 2026-10-09T14:55:45.568-07:00  INFO 4667 --- [tenantledger] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.020s)
@@ -30,7 +30,7 @@ Seeded 2000000 rows in 12812ms (156103 rows/sec)
 2026-10-09T14:56:00.157-07:00  INFO 4667 --- [tenantledger] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
 2026-10-09T14:56:00.160-07:00  INFO 4667 --- [tenantledger] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
 
-[Incubating] Problems report is available at: file:///Users/abhiramkasireddi/TenantLedger/build/reports/problems/problems-report.html
+[Incubating] Problems report is available at: file://build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
