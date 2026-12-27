@@ -41,6 +41,8 @@ dependencies {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+    // Docker Engine 29 rejects the API version docker-java asks for by default.
+    systemProperty("api.version", "1.43")
 }
 
 ktlint {
